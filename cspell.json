@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/streetsidesoftware/cspell/main/cspell.schema.json",
+  "version": "0.2",
+  "cache": {
+    "useCache": true,
+    "cacheLocation": "./.cspell/.cspellcache",
+    "cacheStrategy": "content"
+  },
+  "dictionaryDefinitions": [
+    {
+      "name": "workspace",
+      "path": "./cspell-dict.txt",
+      "description": "Custom Workspace Dictionary",
+      "addWords": true
+    },
+    {
+      "name": "ignore words",
+      "path": "./cspell-ignore-words.txt",
+      "description": "Words to be Ignored",
+      "addWords": true,
+      "noSuggest": true
+    }
+  ],
+  "dictionaries": ["workspace", "ignore words"],
+  "ignorePaths": [
+    ".eslintignore",
+    ".gitattributes",
+    ".gitignore",
+    ".github/integrations.json",
+    ".pnp.{js,cjs}",
+    ".prettierignore",
+    ".yarn",
+    "__snapshots__",
+    "*.{png,jpg,pdf,svg}",
+    "*.cpuprofile",
+    "*.heapprofile",
+    "CHANGELOG*.md",
+    "emoji*.txt",
+    "**/.docusaurus/**",
+    "**/.gitignore",
+    "**/.vscode/**",
+    "**/{cspell.*,cSpell.*,.cspell.*,cspell.config.*}",
+    "**/*.schema.json",
+    "**/*.snap",
+    "**/*.trie",
+    "**/api.d.ts",
+    "**/coverage/**",
+    "**/dist/**",
+    "**/src/generated/**",
+    "**/jest.config.js",
+    "**/node_modules/**",
+    "**/tsconfig.json",
+    "/cspell-dict.txt",
+    "/cspell-ignore-words.txt",
+    "/.cspell",
+    "cspell*.{json,yaml}",
+    "lcov.info",
+    "lib-bundled",
+    "package.json",
+    "*-lock.{json,yaml}"
+  ],
+  "useGitignore": true,
+  "flagWords": ["unit8:uint8", "Unit8:Uint8", "unit16:uint16", "Unit16:Uint16", "unit32:uint32", "Unit32:Uint32"],
+  "features": {
+    "weighted-suggestions": true
+  }
+}
