@@ -12,3 +12,10 @@ export interface GithubContributionGraph {
   totalContributions: number;
   weeks: GithubContributionWeek[];
 }
+
+export interface GithubLanguageUsage {
+  name: string;
+  color: string;
+  size: number;
+  percentage: number;
+}
