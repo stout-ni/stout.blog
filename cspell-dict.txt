@@ -1,3 +1,14 @@
 oxfmt
 oxlint
 commitlint
+shadcn
+mapcn
+maplibregl
+maplibre
+choropleths
+basemap
+carto
+styledata
+subcomponents
+antimeridian
+unclustered
