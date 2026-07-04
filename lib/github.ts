@@ -1,16 +1,12 @@
 import { Octokit } from "octokit";
+import { env } from "@/core/configs/env";
 import type { GraphQlQueryResponseData } from "@octokit/graphql";
 import type { GithubContributionGraph, GithubLanguageUsage } from "@/types/github";
 
-export const getContributionGraph = async (username: string): Promise<GithubContributionGraph | null> => {
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) {
-    console.error("GITHUB_TOKEN is missing");
-    return null;
-  }
+const octokit = new Octokit({ auto: env.GITHUB_TOKEN });
 
+export const getContributionGraph = async (username: string): Promise<GithubContributionGraph | null> => {
   try {
-    const octokit = new Octokit({ auth: token });
     const query = `
       query($username: String!) {
         user(login: $username) {
@@ -50,14 +46,7 @@ export const getContributionGraph = async (username: string): Promise<GithubCont
 };
 
 export const getMostUsedLanguages = async (limit?: number): Promise<GithubLanguageUsage[] | null> => {
-  const token = process.env.GITHUB_TOKEN;
-  if (!token) {
-    console.error("GITHUB_TOKEN is missing");
-    return null;
-  }
-
   try {
-    const octokit = new Octokit({ auth: token });
     // Note: We fetch the first 100 repositories. If the user has more, pagination would be required.
     // This query retrieves both PUBLIC and PRIVATE repositories owned by the user.
     const query = `
