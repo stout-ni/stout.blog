@@ -17,6 +17,7 @@ import {
 } from "react";
 import { createPortal } from "react-dom";
 import { X, Minus, Plus, Locate, Maximize, Loader2 } from "lucide-react";
+import type * as GeoJSON from "geojson";
 
 import { cn } from "@/lib/utils";
 
