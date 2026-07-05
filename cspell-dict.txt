@@ -13,3 +13,4 @@ subcomponents
 antimeridian
 unclustered
 bento
+magicui
