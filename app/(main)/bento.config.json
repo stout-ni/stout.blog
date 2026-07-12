@@ -1,0 +1,33 @@
+[
+  {
+    "type": "text",
+    "content": "Find or each me by...",
+    "colSpan": 4
+  },
+  {
+    "type": "identity",
+    "platform": "email",
+    "identity": "stout.self@gmail.com",
+    "colSpan": 2
+  },
+  {
+    "type": "link",
+    "url": "https://maps.google.com/?ll=25.0216075,102.7410507&z=11",
+    "colSpan": 2
+  },
+  {
+    "type": "text",
+    "content": "...or browsing my social profiles",
+    "colSpan": 4
+  },
+  {
+    "type": "identity",
+    "platform": "github",
+    "identity": "stout-ni",
+    "colSpan": 2
+  },
+  {
+    "type": "link",
+    "url": "https://open.spotify.com/track/3Ky8IzV8IVSwijtaTWB2SK?si=21132c6fae9644a3"
+  }
+]
