@@ -1,0 +1,43 @@
+import { z } from "zod";
+
+const BaseBentoItem = z.object({
+  id: z.string().optional(),
+  colSpan: z.number().min(1).max(4).default(1).optional(),
+  rowSpan: z.number().min(1).max(4).default(1).optional(),
+});
+
+const TextItemSchema = BaseBentoItem.extend({
+  type: z.literal("text"),
+  content: z.string(),
+});
+
+const ImageItemSchema = BaseBentoItem.extend({
+  type: z.literal("image"),
+  images: z.url(),
+});
+
+const LinkItemSchema = BaseBentoItem.extend({
+  type: z.literal("link"),
+  url: z.url(),
+});
+
+const IdentityItemSchema = BaseBentoItem.extend({
+  type: z.literal("identity"),
+  platform: z.enum(["email", "github", "instagram", "twitter"]),
+  identity: z.string(),
+});
+
+const CustomItemSchema = BaseBentoItem.extend({
+  type: z.literal("custom"),
+  component: z.custom<React.ComponentType>(),
+});
+
+export const BentoItemSchema = z.discriminatedUnion("type", [
+  TextItemSchema,
+  ImageItemSchema,
+  LinkItemSchema,
+  IdentityItemSchema,
+  CustomItemSchema,
+]);
+
+export const parseBentoConfig = (config: unknown) => z.array(BentoItemSchema).parse(config);

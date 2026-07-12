@@ -30,6 +30,8 @@
     ".pnp.{js,cjs}",
     ".prettierignore",
     ".yarn",
+    ".oxfmtrc.json",
+    ".oxlintrc.json",
     "__snapshots__",
     "*.{png,jpg,pdf,svg}",
     "*.cpuprofile",
