@@ -13,9 +13,10 @@ export interface BentoProps {
 
 export const Bento = async ({ className, config }: BentoProps) => (
   <BentoGrid className={className}>
-    {config.map(async (item) => {
+    {config.map(async ({ description, rowSpan, colSpan, ...item }) => {
       const defaults: Partial<BentoCardProps> = {
-        className: `row-span-${item.rowSpan} col-span-${item.colSpan}`,
+        description,
+        className: `row-span-${rowSpan} col-span-${colSpan}`,
         href: item.type === "link" ? item.url : undefined,
       };
 

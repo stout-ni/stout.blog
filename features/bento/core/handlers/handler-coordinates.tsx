@@ -10,7 +10,7 @@ import type { BentoHandler, BentoTypeOf } from "../../types";
 
 export const coordinatesHandler: BentoHandler = defineHandler<"link">(
   (item): item is BentoTypeOf<"link"> =>
-    item.type === "link" && hasValidPrefix(item.url, ["maps.google.com", "google.com/maps"]),
+    item.type === "link" && hasValidPrefix(item.url, ["maps.google.com", "www.google.com/maps"]),
   async (item) => {
     const { longitude, latitude, zoom } = extractGoogleMapsCoordinates(item.url) || {};
 

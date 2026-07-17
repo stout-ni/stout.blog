@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { cn } from "@/lib/utils";
 
 interface BentoGridProps extends React.ComponentPropsWithoutRef<"div"> {
@@ -43,7 +45,12 @@ function BentoCard({ name, className, background, color, icon: Icon, description
       <div className="pointer-events-none flex size-full flex-col justify-between p-6">
         <div className="flex items-center gap-2">
           {Icon && (
-            <span className="flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(--theme) text-white shadow-sm">
+            <span
+              className={cn(
+                "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(--theme) shadow-sm",
+                color ? "text-white" : "text-black",
+              )}
+            >
               <Icon className="size-5 fill-current" />
             </span>
           )}
@@ -52,10 +59,9 @@ function BentoCard({ name, className, background, color, icon: Icon, description
         {description && <p className="text-xl font-semibold">{description}</p>}
       </div>
 
-      <a
+      <Link
         className="transition-color absolute inset-0 transform-gpu duration-300 group-hover:bg-black/3 group-hover:dark:bg-neutral-800/10"
-        href={href}
-        target="_blank"
+        href={href || "#"}
       />
     </div>
   );

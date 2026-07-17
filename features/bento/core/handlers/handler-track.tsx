@@ -1,4 +1,4 @@
-import Spotify from "@/assets/icon/spotify.svg";
+import Spotify from "@/components/icons/spotify.svg";
 import { brandColors } from "@/lib/colors";
 import { hasValidPrefix } from "@/lib/utils";
 
