@@ -1,4 +1,4 @@
-import Github from "@/assets/icon/github.svg";
+import Github from "@/components/icons/github.svg";
 import { brandColors } from "@/lib/colors";
 
 import { ContributionGraph } from "../../components/contribution-graph";

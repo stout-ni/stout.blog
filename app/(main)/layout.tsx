@@ -1,25 +1,20 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { ReactLenis } from "lenis/react";
 
-const Header = () => (
-  <header className="sticky top-8 flex h-full basis-36 flex-col gap-2">
-    <ul className="flex flex-1 flex-col gap-2 *:flex-1">
-      <li className="rounded-md bg-primary/20 p-3">
-        <a>About</a>
-      </li>
-      <li className="rounded-md bg-primary/20 p-3">
-        <a>Blog</a>
-      </li>
-      <li className="rounded-md bg-primary/20 p-3">
-        <a>Contact</a>
-      </li>
-    </ul>
-  </header>
-);
+import { Navigation } from "@/components/layouts/navigation";
 
 export default ({ children }: Readonly<React.PropsWithChildren>) => (
   <div className="flex flex-1 gap-4 p-8">
-    <Header />
+    <Navigation
+      className="sticky top-8 h-[calc(100vh-64px)] basis-36"
+      items={[
+        { label: "About", href: "/" },
+        { label: "Blog", href: "/blog" },
+        { label: "Contact", href: "/contact" },
+      ]}
+    />
+    <ReactLenis />
     <main className="flex flex-1 flex-col">{children}</main>
     <Analytics />
     <SpeedInsights />

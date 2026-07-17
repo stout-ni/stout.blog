@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const BaseBentoItem = z.object({
   id: z.string().optional(),
+  description: z.string().optional(),
   colSpan: z.number().min(1).max(4).default(1).optional(),
   rowSpan: z.number().min(1).max(4).default(1).optional(),
 });
@@ -13,7 +14,14 @@ const TextItemSchema = BaseBentoItem.extend({
 
 const ImageItemSchema = BaseBentoItem.extend({
   type: z.literal("image"),
-  images: z.url(),
+  images: z.array(
+    z.object({
+      url: z.url(),
+      width: z.number(),
+      height: z.number(),
+      alt: z.string().optional(),
+    }),
+  ),
 });
 
 const LinkItemSchema = BaseBentoItem.extend({
