@@ -1,4 +1,4 @@
-import type { GithubContributionGraph } from "../core/helpers/github";
+import type { GithubContributionGraph } from "@/lib/bento/helpers/github";
 
 const GRID_SIZE = 12;
 const GRID_GAP = 8;

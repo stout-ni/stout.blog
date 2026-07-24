@@ -1,5 +1,17 @@
-import { Bento } from "@/features/bento";
+import { Bento } from "@/lib/bento";
+import { getAllPosts } from "@/lib/posts";
 
-export default () => {
-  return <Bento config={[]} />;
+import type { BentoRawItem } from "@/lib/bento/types";
+
+export default async () => {
+  const posts = await getAllPosts();
+  const bentoConfig: BentoRawItem[] = posts.map((post) => ({
+    type: "blog",
+    title: post.title,
+    description: post.description,
+    coverImage: post.coverImage,
+    url: `/blog/${post.slug}`,
+  }));
+
+  return <Bento config={bentoConfig} />;
 };

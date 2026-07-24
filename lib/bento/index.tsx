@@ -2,7 +2,7 @@ import { uniqueId } from "lodash-es";
 
 import { BentoGrid, BentoCard, BentoCardProps } from "@/components/ui/bento-grid";
 
-import { registry } from "./core";
+import { registry } from "./registry";
 
 import type { BentoRawItem } from "./types";
 
@@ -13,8 +13,10 @@ export interface BentoProps {
 
 export const Bento = async ({ className, config }: BentoProps) => (
   <BentoGrid className={className}>
-    {config.map(async ({ description, rowSpan, colSpan, ...item }) => {
+    {config.map(async (item) => {
+      const { title, description, rowSpan, colSpan } = item;
       const defaults: Partial<BentoCardProps> = {
+        name: title,
         description,
         className: `row-span-${rowSpan} col-span-${colSpan}`,
         href: item.type === "link" ? item.url : undefined,

@@ -1,12 +1,12 @@
+import { VinylRecord } from "@/components/custom/vinyl-record";
 import Spotify from "@/components/icons/spotify.svg";
 import { brandColors } from "@/lib/colors";
 import { hasValidPrefix } from "@/lib/utils";
 
-import { VinylRecord } from "../../components/vinyl-record";
 import { defineHandler } from "../helpers/factory";
 import { extractTrackId, fetchTrackInfo } from "../helpers/spotify";
 
-import type { BentoHandler, BentoTypeOf } from "../../types";
+import type { BentoHandler, BentoTypeOf } from "../types";
 
 export const trackHandler: BentoHandler = defineHandler<"link">(
   (item): item is BentoTypeOf<"link"> => item.type === "link" && hasValidPrefix(item.url, ["open.spotify.com"]),

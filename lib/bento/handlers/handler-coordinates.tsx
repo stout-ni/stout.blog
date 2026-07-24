@@ -6,7 +6,7 @@ import { hasValidPrefix } from "@/lib/utils";
 import { defineHandler } from "../helpers/factory";
 import { extractGoogleMapsCoordinates } from "../helpers/map";
 
-import type { BentoHandler, BentoTypeOf } from "../../types";
+import type { BentoHandler, BentoTypeOf } from "../types";
 
 export const coordinatesHandler: BentoHandler = defineHandler<"link">(
   (item): item is BentoTypeOf<"link"> =>
