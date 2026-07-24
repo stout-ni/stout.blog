@@ -3,7 +3,7 @@ import { brandColors } from "@/lib/colors";
 
 import { defineHandler } from "../helpers/factory";
 
-import type { BentoHandler, BentoTypeOf } from "../../types";
+import type { BentoHandler, BentoTypeOf } from "../types";
 
 export const emailHandler: BentoHandler = defineHandler<"identity">(
   (item): item is BentoTypeOf<"identity"> => item.type === "identity" && item.platform === "email",

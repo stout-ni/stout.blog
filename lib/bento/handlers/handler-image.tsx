@@ -4,7 +4,7 @@ import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carouse
 
 import { defineHandler } from "../helpers/factory";
 
-import type { BentoHandler, BentoTypeOf } from "../../types";
+import type { BentoHandler, BentoTypeOf } from "../types";
 
 export const imageHandler: BentoHandler = defineHandler<"image">(
   (item): item is BentoTypeOf<"image"> => item.type === "image",

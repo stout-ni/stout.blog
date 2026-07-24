@@ -2,6 +2,7 @@ import { z } from "zod";
 
 const BaseBentoItem = z.object({
   id: z.string().optional(),
+  title: z.string().optional(),
   description: z.string().optional(),
   colSpan: z.number().min(1).max(4).default(1).optional(),
   rowSpan: z.number().min(1).max(4).default(1).optional(),
@@ -35,6 +36,13 @@ const IdentityItemSchema = BaseBentoItem.extend({
   identity: z.string(),
 });
 
+const BlogItemSchema = BaseBentoItem.extend({
+  type: z.literal("blog"),
+  title: z.string(),
+  coverImage: z.url().optional(),
+  url: z.url(),
+});
+
 const CustomItemSchema = BaseBentoItem.extend({
   type: z.literal("custom"),
   component: z.custom<React.ComponentType>(),
@@ -45,6 +53,7 @@ export const BentoItemSchema = z.discriminatedUnion("type", [
   ImageItemSchema,
   LinkItemSchema,
   IdentityItemSchema,
+  BlogItemSchema,
   CustomItemSchema,
 ]);
 

@@ -1,3 +1,4 @@
+import { blogHandler } from "./handlers/handler-blog";
 import { coordinatesHandler } from "./handlers/handler-coordinates";
 import { emailHandler } from "./handlers/handler-email";
 import { githubHandler } from "./handlers/handler-github";
@@ -6,7 +7,7 @@ import { linkHandler } from "./handlers/handler-link";
 import { textHandler } from "./handlers/handler-text";
 import { trackHandler } from "./handlers/handler-track";
 
-import type { BentoHandler } from "../types";
+import type { BentoHandler } from "./types";
 
 export const registry: BentoHandler[] = [
   coordinatesHandler,
@@ -15,5 +16,6 @@ export const registry: BentoHandler[] = [
   imageHandler,
   trackHandler,
   textHandler,
+  blogHandler,
   linkHandler,
 ];

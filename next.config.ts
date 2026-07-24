@@ -1,6 +1,13 @@
-import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
 
-const nextConfig: NextConfig = {
+const withMDX = createMDX({
+  options: {
+    remarkPlugins: [],
+    rehypePlugins: ["rehype-slug"],
+  },
+});
+
+export default withMDX({
   cacheComponents: true,
   turbopack: {
     rules: {
@@ -13,6 +20,4 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [new URL("https://i.scdn.co/image/**")],
   },
-};
-
-export default nextConfig;
+});

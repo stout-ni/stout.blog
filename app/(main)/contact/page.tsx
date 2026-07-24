@@ -1,5 +1,5 @@
-import { Bento } from "@/features/bento";
-import { parseBentoConfig } from "@/features/bento/schema";
+import { Bento } from "@/lib/bento";
+import { parseBentoConfig } from "@/lib/bento/types/schema";
 
 import bentoConfig from "./bento.config.json";
 
