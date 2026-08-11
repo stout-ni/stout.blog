@@ -16,19 +16,17 @@ export default ({ children }: Readonly<React.PropsWithChildren>) => (
             <NavigationMenuItem value="about">
               <NavigationMenuLink href="/">The Parlor</NavigationMenuLink>
             </NavigationMenuItem>
+            <NavigationMenuItem value="contact">
+              <NavigationMenuLink href="#contact">Grab a Pint</NavigationMenuLink>
+            </NavigationMenuItem>
             <NavigationMenuItem value="blog">
               <NavigationMenuLink href="/blog">Field Notes</NavigationMenuLink>
-            </NavigationMenuItem>
-            <NavigationMenuItem value="contact">
-              <NavigationMenuLink href="/contact">Grab a Pint</NavigationMenuLink>
             </NavigationMenuItem>
           </NavigationMenuList>
         </NavigationMenu>
       </div>
     </header>
-    <div className="grid grid-cols-[1fr_minmax(auto,1080px)_1fr]">
-      <div className="col-start-2">{children}</div>
-    </div>
+    <div className="w-full">{children}</div>
     <footer>
       <ReactLenis />
     </footer>

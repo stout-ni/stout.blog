@@ -2,7 +2,7 @@ import createMDX from "@next/mdx";
 
 const withMDX = createMDX({
   options: {
-    remarkPlugins: [],
+    remarkPlugins: ["remark-directive", "remark-directive-rehype"],
     rehypePlugins: ["rehype-slug"],
   },
 });

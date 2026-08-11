@@ -16,3 +16,5 @@ bento
 magicui
 turbopack
 sitao
+shiki
+twoslash
