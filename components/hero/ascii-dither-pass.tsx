@@ -76,7 +76,7 @@ const fragmentShader = `
     float lum = dot(sceneColor.rgb, vec3(0.2126, 0.7152, 0.0722));
 
     // Apply Bayer 8x8 dithering
-    float dither = bayer8x8(floor(screenPixel)) * uDitherStrength;
+    float dither = bayer8x8(cellCoord) * uDitherStrength;
     float ditheredLum = clamp(lum + dither, 0.0, 0.999);
 
     // Quantize into ASCII character index
@@ -85,7 +85,7 @@ const fragmentShader = `
     // Sample ASCII texture atlas
     vec2 asciiUv = vec2(
       (charIndex + localUv.x) / uCharCount,
-      1.0 - localUv.y
+      localUv.y
     );
     vec4 asciiSample = texture2D(tAscii, asciiUv);
     float charAlpha = asciiSample.r;
@@ -126,11 +126,7 @@ export const AsciiDitherPass = ({ mousePos, isHovered, cellSize = 10 }: AsciiDit
 
   // Fullscreen Quad Scene & Material
   const { quadScene, quadCamera, material, renderTarget } = useMemo(() => {
-    const dpr = Math.min(typeof window !== "undefined" ? window.devicePixelRatio : 1, 2);
-    const width = Math.floor(size.width * dpr);
-    const height = Math.floor(size.height * dpr);
-
-    const target = new THREE.WebGLRenderTarget(width, height, {
+    const target = new THREE.WebGLRenderTarget(1, 1, {
       minFilter: THREE.LinearFilter,
       magFilter: THREE.LinearFilter,
       format: THREE.RGBAFormat,
@@ -144,8 +140,8 @@ export const AsciiDitherPass = ({ mousePos, isHovered, cellSize = 10 }: AsciiDit
         tDiffuse: { value: target.texture },
         tAscii: { value: asciiTexture },
         uCharCount: { value: ASCII_CHARS.length },
-        uResolution: { value: new THREE.Vector2(width, height) },
-        uCellSize: { value: new THREE.Vector2(cellSize * dpr, cellSize * dpr) },
+        uResolution: { value: new THREE.Vector2(1, 1) },
+        uCellSize: { value: new THREE.Vector2(cellSize, cellSize) },
         uMouse: { value: new THREE.Vector2(0.5, 0.5) },
         uHover: { value: 0 },
         uHoverRadius: { value: 0.22 },
@@ -165,7 +161,16 @@ export const AsciiDitherPass = ({ mousePos, isHovered, cellSize = 10 }: AsciiDit
     qScene.add(mesh);
 
     return { quadScene: qScene, quadCamera: qCam, material: mat, renderTarget: target };
-  }, [asciiTexture, cellSize, size.width, size.height]);
+  }, [asciiTexture, cellSize]);
+
+  // Cleanup WebGL resources on unmount
+  useEffect(() => {
+    return () => {
+      renderTarget.dispose();
+      material.dispose();
+      asciiTexture.dispose();
+    };
+  }, [renderTarget, material, asciiTexture]);
 
   // Resize handler
   useEffect(() => {
