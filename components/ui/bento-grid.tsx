@@ -11,9 +11,10 @@ interface BentoCardProps extends React.ComponentPropsWithoutRef<"div"> {
   name?: string;
   className?: string;
   background?: React.ReactNode;
-  icon?: React.ElementType;
+  icon?: React.ComponentType<{ className?: string }>;
   description?: string;
   href?: string;
+  color?: string;
 }
 
 function BentoGrid({ children, className, ...props }: BentoGridProps) {
