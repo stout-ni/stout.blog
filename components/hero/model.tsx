@@ -39,11 +39,11 @@ export const CoreModel = ({ onHoverChange }: CoreModelProps) => {
   return (
     <group
       ref={group}
-      onPointerOver={(e) => {
+      onPointerEnter={(e) => {
         e.stopPropagation();
         onHoverChange(true);
       }}
-      onPointerOut={() => {
+      onPointerLeave={() => {
         onHoverChange(false);
       }}
     >
