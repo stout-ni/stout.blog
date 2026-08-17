@@ -18,3 +18,10 @@ turbopack
 sitao
 shiki
 twoslash
+glsl
+lerping
+lerped
+lerp
+gltf
+dithered
+phosphor
