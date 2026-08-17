@@ -1,4 +1,4 @@
-import Gmail from "@/components/icons/gmail.svg";
+import Gmail from "@/core/components/icons/gmail.svg";
 import { brandColors } from "@/lib/colors";
 
 import { defineHandler } from "../helpers/factory";

@@ -1,5 +1,5 @@
-import { ContributionGraph } from "@/components/custom/contribution-graph";
-import Github from "@/components/icons/github.svg";
+import { ContributionGraph } from "@/core/components/custom/contribution-graph";
+import Github from "@/core/components/icons/github.svg";
 import { brandColors } from "@/lib/colors";
 
 import { defineHandler } from "../helpers/factory";

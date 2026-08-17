@@ -727,7 +727,7 @@ Edit `app/(main)/page.tsx`:
 ```tsx
 import { Bento } from "@/lib/bento";
 import { parseBentoConfig } from "@/lib/bento/types/schema";
-import { HeroSection } from "@/components/hero/hero-section";
+import { HeroSection } from "@/core/components/hero/hero-section";
 
 import bentoConfig from "./bento.config.json";
 

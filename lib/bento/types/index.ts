@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 import type { BentoItemSchema } from "./schema";
-import type { BentoCardProps } from "@/components/ui/bento-grid";
+import type { BentoCardProps } from "@/core/components/ui/bento-grid";
 
 export type BentoRawItem = z.infer<typeof BentoItemSchema>;
 export type BentoType = BentoRawItem["type"];

@@ -15,7 +15,27 @@ export default withMDX({
         loaders: ["@svgr/webpack"],
         as: "*.js",
       },
+      "*.glsl": {
+        loaders: ["raw-loader"],
+        as: "*.js",
+      },
+      "*.vert": {
+        loaders: ["raw-loader"],
+        as: "*.js",
+      },
+      "*.frag": {
+        loaders: ["raw-loader"],
+        as: "*.js",
+      },
     },
+  },
+  webpack: (config) => {
+    config.module.rules.push({
+      test: /\.(glsl|vs|fs|vert|frag)$/,
+      exclude: /node_modules/,
+      use: ["raw-loader"],
+    });
+    return config;
   },
   images: {
     remotePatterns: [new URL("https://i.scdn.co/image/**")],

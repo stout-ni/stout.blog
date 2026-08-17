@@ -1,5 +1,5 @@
-import { VinylRecord } from "@/components/custom/vinyl-record";
-import Spotify from "@/components/icons/spotify.svg";
+import { VinylRecord } from "@/core/components/custom/vinyl-record";
+import Spotify from "@/core/components/icons/spotify.svg";
 import { brandColors } from "@/lib/colors";
 import { hasValidPrefix } from "@/lib/utils";
 
