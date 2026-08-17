@@ -1,9 +1,9 @@
-import { A } from "@/components/ui/mdx/anchor";
-import { Blockquote } from "@/components/ui/mdx/blockquote";
-import { InlineCode, Code } from "@/components/ui/mdx/code";
-import { H2, H3 } from "@/components/ui/mdx/headline";
-import { UL, OL, LI } from "@/components/ui/mdx/list";
-import { P, Strong, EM } from "@/components/ui/mdx/paragraph";
+import { A } from "@/core/components/ui/mdx/anchor";
+import { Blockquote } from "@/core/components/ui/mdx/blockquote";
+import { InlineCode, Code } from "@/core/components/ui/mdx/code";
+import { H2, H3 } from "@/core/components/ui/mdx/headline";
+import { UL, OL, LI } from "@/core/components/ui/mdx/list";
+import { P, Strong, EM } from "@/core/components/ui/mdx/paragraph";
 
 import type { MDXComponents } from "mdx/types";
 

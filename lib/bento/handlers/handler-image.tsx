@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import { Carousel, CarouselContent, CarouselItem } from "@/components/ui/carousel";
+import { Carousel, CarouselContent, CarouselItem } from "@/core/components/ui/carousel";
 
 import { defineHandler } from "../helpers/factory";
 

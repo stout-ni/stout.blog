@@ -1,6 +1,6 @@
 import { uniqueId } from "lodash-es";
 
-import { BentoGrid, BentoCard, BentoCardProps } from "@/components/ui/bento-grid";
+import { BentoGrid, BentoCard, BentoCardProps } from "@/core/components/ui/bento-grid";
 
 import { registry } from "./registry";
 

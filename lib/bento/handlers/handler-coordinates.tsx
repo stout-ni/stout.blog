@@ -1,6 +1,6 @@
 import { isNumber } from "lodash-es";
 
-import { Map, MapMarker, MarkerContent } from "@/components/ui/map";
+import { Map, MapMarker, MarkerContent } from "@/core/components/ui/map";
 import { hasValidPrefix } from "@/lib/utils";
 
 import { defineHandler } from "../helpers/factory";
