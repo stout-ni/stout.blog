@@ -26,7 +26,13 @@ const AdaptiveCameraController = () => {
   return null;
 };
 
-export const WhaleScene = ({ scrollProgressMotion }: { scrollProgressMotion?: MotionValue<number> }) => {
+export const WhaleScene = ({
+  scrollProgressMotion,
+  onReady,
+}: {
+  scrollProgressMotion?: MotionValue<number>;
+  onReady?: () => void;
+}) => {
   const [pointer, setPointer] = React.useState<[number, number]>([0.5, 0.5]);
   const [isHovered, setIsHovered] = React.useState(false);
 
@@ -56,7 +62,7 @@ export const WhaleScene = ({ scrollProgressMotion }: { scrollProgressMotion?: Mo
       <AdaptiveCameraController />
 
       <React.Suspense fallback={null}>
-        <WhaleModel scrollProgressMotion={scrollProgressMotion} onHoverChange={setIsHovered} />
+        <WhaleModel scrollProgressMotion={scrollProgressMotion} onHoverChange={setIsHovered} onLoaded={onReady} />
       </React.Suspense>
       <AsciiDitherEffect pointer={pointer} isHovered={isHovered} cellSize={8} />
     </Canvas>

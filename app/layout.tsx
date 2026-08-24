@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Stout's Living Room",
+  title: "The digital home of Stout's life",
   description: "Code in the Day, Riffs at Night, Stories on the Road.",
 };
 
