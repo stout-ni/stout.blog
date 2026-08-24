@@ -5,19 +5,21 @@ import React from "react";
 import { Center, useAnimations, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 
-import { useWhaleMotion } from "./use-whale-motion";
+import { useWhaleMotion } from "@/core/hooks/use-whale-motion";
 
 import type { MotionValue } from "motion/react";
 
 const MODEL_PATH = "/whale.glb";
-const BASE_SCALE = 0.18;
+const BASE_SCALE = 0.15;
 
 export const WhaleModel = ({
   scrollProgressMotion,
   onHoverChange,
+  onLoaded,
 }: {
   scrollProgressMotion?: MotionValue<number>;
   onHoverChange: (hovered: boolean) => void;
+  onLoaded?: () => void;
 }) => {
   const groupRef = React.useRef<THREE.Group>(null);
   const primitiveRef = React.useRef<THREE.Group>(null);
@@ -25,13 +27,16 @@ export const WhaleModel = ({
   const { scene, animations } = useGLTF(MODEL_PATH);
   const { actions } = useAnimations(animations, groupRef);
 
-  // Bind swimming biomechanics, scroll timeline, and fluid inertia
   useWhaleMotion({
     targetRef: primitiveRef,
     actions,
     scrollProgressMotion,
     baseScale: BASE_SCALE,
   });
+
+  React.useEffect(() => {
+    onLoaded?.();
+  }, [onLoaded]);
 
   // Auto-play model skeletal animation
   React.useEffect(() => {
