@@ -1,6 +1,7 @@
 import createMDX from "@next/mdx";
 
 const withMDX = createMDX({
+  extension: /.mdx?$/,
   options: {
     remarkPlugins: ["remark-directive", "remark-directive-rehype"],
     rehypePlugins: ["rehype-slug"],

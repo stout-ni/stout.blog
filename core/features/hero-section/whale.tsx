@@ -12,7 +12,7 @@ import type { MotionValue } from "motion/react";
 const MODEL_PATH = "/whale.glb";
 const BASE_SCALE = 0.15;
 
-export const WhaleModel = ({
+export const Whale = ({
   scrollProgressMotion,
   onHoverChange,
   onLoaded,
