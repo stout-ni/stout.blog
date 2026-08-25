@@ -7,7 +7,7 @@ import dynamic from "next/dynamic";
 
 import { MorphingText } from "@/core/components/ui/morphing-text";
 
-const WhaleScene = dynamic(() => import("@/core/features/whale").then((mod) => mod.WhaleScene), {
+const WhaleScene = dynamic(() => import("./scene").then((mod) => mod.Scene), {
   ssr: false,
 });
 

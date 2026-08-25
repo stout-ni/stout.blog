@@ -10,7 +10,7 @@ import {
 } from "@/core/components/ui/navigation-menu";
 
 const NAVIGATION_ITEMS = [
-  { label: "The Parlor", href: "/" },
+  { label: "Introduction", href: "/#intro" },
   { label: "Grab a Pint", href: "/#contact" },
   { label: "Field Notes", href: "/blog" },
 ];

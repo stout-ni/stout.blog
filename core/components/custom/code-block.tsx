@@ -1,10 +1,10 @@
+"use cache";
+
 import { codeToHtml, type BundledLanguage } from "shiki";
 
 import { cn } from "@/lib/utils";
 
 export const CodeBlock = async ({ code, language }: { code: string; language: BundledLanguage | "plaintext" }) => {
-  "use cache";
-
   const html = await codeToHtml(code, {
     theme: "ayu-light",
     lang: language,

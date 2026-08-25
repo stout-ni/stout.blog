@@ -6,7 +6,7 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
 import { AsciiDitherEffect } from "./effect";
-import { WhaleModel } from "./model";
+import { Whale } from "./whale";
 
 import type { MotionValue } from "motion/react";
 
@@ -26,7 +26,7 @@ const AdaptiveCameraController = () => {
   return null;
 };
 
-export const WhaleScene = ({
+export const Scene = ({
   scrollProgressMotion,
   onReady,
 }: {
@@ -62,7 +62,7 @@ export const WhaleScene = ({
       <AdaptiveCameraController />
 
       <React.Suspense fallback={null}>
-        <WhaleModel scrollProgressMotion={scrollProgressMotion} onHoverChange={setIsHovered} onLoaded={onReady} />
+        <Whale scrollProgressMotion={scrollProgressMotion} onHoverChange={setIsHovered} onLoaded={onReady} />
       </React.Suspense>
       <AsciiDitherEffect pointer={pointer} isHovered={isHovered} cellSize={8} />
     </Canvas>
