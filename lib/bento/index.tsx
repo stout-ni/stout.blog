@@ -14,8 +14,11 @@ export interface BentoProps {
 export const Bento = async ({ className, config }: BentoProps) => (
   <BentoGrid className={className}>
     {config.map(async (item) => {
-      const { title, description, rowSpan, colSpan } = item;
+      const { color, title, description, icon, rowSpan, colSpan } = item;
+      const Icon = icon ? await import(`@/core/components/icons/${icon}.svg`).then((mod) => mod.default) : undefined;
       const defaults: Partial<BentoCardProps> = {
+        color,
+        icon: Icon,
         name: title,
         description,
         className: `row-span-${rowSpan} col-span-${colSpan}`,
@@ -24,7 +27,6 @@ export const Bento = async ({ className, config }: BentoProps) => (
 
       for (const handler of registry) {
         const result = await handler(item);
-
         if (result) {
           return <BentoCard key={uniqueId("bento")} {...defaults} {...result} />;
         }

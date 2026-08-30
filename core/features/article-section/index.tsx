@@ -4,9 +4,7 @@ import React from "react";
 
 import { motion, useScroll, useTransform } from "motion/react";
 
-import Article from "@/content/0-introduction.md";
-
-export const ArticleSection = () => {
+export const ArticleSection = ({ children }: React.PropsWithChildren) => {
   const ref = React.useRef(null);
 
   const { scrollYProgress } = useScroll({
@@ -27,7 +25,7 @@ export const ArticleSection = () => {
       className="mt-[100vh] grid h-screen grid-cols-[1fr_minmax(auto,1080px)_1fr] px-16 perspective-dramatic"
     >
       <motion.div ref={ref} className="col-start-2 text-xl *:mt-8 lg:text-2xl" style={{ filter, transform }}>
-        <Article />
+        {children}
       </motion.div>
     </section>
   );
