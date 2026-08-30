@@ -1,0 +1,30 @@
+[
+  {
+    "id": "tiktok-instant-page",
+    "type": "custom",
+    "icon": "tiktok",
+    "title": "TikTok Instant Page",
+    "component": "InstantPage",
+    "colSpan": 2,
+    "rowSpan": 2
+  },
+  {
+    "id": "keystone-design-system",
+    "type": "custom",
+    "icon": "tiktok",
+    "color": "#009995",
+    "title": "Keystone Design System",
+    "description": "The unified design language across TikTok's global business products.",
+    "component": "Keystone",
+    "href": "https://ifdesign.com/en/winner-ranking/project/keystone-design-system/702971",
+    "colSpan": 2,
+    "rowSpan": 3
+  },
+  {
+    "id": "tech-stack",
+    "type": "custom",
+    "component": "TechStack",
+    "colSpan": 2,
+    "rowSpan": 1
+  }
+]

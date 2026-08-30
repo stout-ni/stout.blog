@@ -17,7 +17,7 @@
     ]
   },
   "sortTailwindcss": {
-    "stylesheet": "./app/globals.css",
+    "stylesheet": "./app/[lang]/globals.css",
     "functions": ["clsx", "cn"],
     "preserveWhitespace": true
   }

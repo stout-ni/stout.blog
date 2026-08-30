@@ -19,7 +19,10 @@ interface BentoCardProps extends React.ComponentPropsWithoutRef<"div"> {
 
 function BentoGrid({ children, className, ...props }: BentoGridProps) {
   return (
-    <div className={cn("grid w-full auto-rows-64 grid-cols-4 gap-4", className)} {...props}>
+    <div
+      className={cn("grid w-full auto-rows-42 grid-cols-1 gap-4 lg:auto-rows-64 lg:grid-cols-4", className)}
+      {...props}
+    >
       {children}
     </div>
   );
@@ -49,7 +52,7 @@ function BentoCard({ name, className, background, color, icon: Icon, description
             <span
               className={cn(
                 "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(--theme) shadow-sm",
-                color ? "text-white" : "text-black",
+                color ? "text-white" : "text-foreground",
               )}
             >
               <Icon className="size-5 fill-current" />
@@ -57,13 +60,15 @@ function BentoCard({ name, className, background, color, icon: Icon, description
           )}
           {name && <h3 className="text-lg font-semibold">{name}</h3>}
         </div>
-        {description && <p className="text-xl font-semibold">{description}</p>}
+        {description && <p className="text-lg font-semibold lg:text-xl">{description}</p>}
       </div>
 
-      <Link
-        className="transition-color absolute inset-0 transform-gpu duration-300 group-hover:bg-black/3 group-hover:dark:bg-neutral-800/10"
-        href={href || "#"}
-      />
+      {href && (
+        <Link
+          className="transition-color absolute inset-0 transform-gpu duration-300 group-hover:bg-black/3 group-hover:dark:bg-neutral-800/10"
+          href={href}
+        />
+      )}
     </div>
   );
 }
