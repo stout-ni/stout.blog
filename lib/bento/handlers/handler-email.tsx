@@ -10,7 +10,7 @@ export const emailHandler: BentoHandler = defineHandler<"identity">(
   async ({ identity }) => ({
     name: identity,
     icon: Gmail,
-    color: brandColors.gmail,
+    iconColor: brandColors.gmail,
     href: `mailto:${identity}`,
   }),
 );

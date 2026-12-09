@@ -3,7 +3,7 @@ import { X, ChevronDown, Check, User2, Edit } from "lucide-react";
 import Suggestion from "@/core/components/icons/keystone-suggestion.svg";
 import { cn } from "@/lib/utils";
 
-export const Keystone = () => {
+const Keystone = () => {
   return (
     <div className="group relative size-full bg-[#d7f2f0] text-[#121415]">
       <div className="relative z-0 size-full">
@@ -135,3 +135,5 @@ export const Keystone = () => {
     </div>
   );
 };
+
+export default Keystone;

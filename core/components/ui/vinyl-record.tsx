@@ -13,7 +13,7 @@ export const VinylRecord = ({ className, cover }: { className?: string; cover?: 
       <div
         className={cn(
           "relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-zinc-700/50 shadow-[inset_0_0_20px_rgba(0,0,0,0.8)]",
-          "bg-[repeating-radial-gradient(circle_at_50%_50%,#18181b_0px,#18181b_2px,#09090b_3px,#09090b_4px)]",
+          "bg-[repeating-radial-gradient(circle_at_50%_50%,#18181b_0px,#18181b_2px,#09090b_3px,#09090b_4px)] group-hover:animate-[spin_2s_linear_infinite]",
         )}
       >
         <div
@@ -30,7 +30,12 @@ export const VinylRecord = ({ className, cover }: { className?: string; cover?: 
       </div>
     </div>
 
-    <div className="relative inset-0 z-10 size-full overflow-hidden rounded-xs border-t border-l border-white/10 bg-zinc-900 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] transition-shadow duration-500 group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)]">
+    <div
+      className={cn(
+        "relative inset-0 z-10 size-full overflow-hidden rounded-xs border-t border-l border-white/10 bg-zinc-900 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.7)] transition-shadow duration-500 group-hover:shadow-[0_25px_50px_-12px_rgba(0,0,0,0.8)]",
+        "transition-transform delay-200 duration-700 group-hover:-translate-x-1/6",
+      )}
+    >
       <div className="absolute inset-0 z-20 mix-blend-multiply shadow-[inset_0_0_40px_rgba(0,0,0,0.6)]" />
       <div className="absolute inset-0 z-20 bg-linear-to-tr from-black/20 via-transparent to-white/5" />
       {/* oxlint-disable-next-line next/no-img-element */}

@@ -4,7 +4,7 @@
     "type": "custom",
     "icon": "tiktok",
     "title": "TikTok Instant Page",
-    "component": "InstantPage",
+    "component": "instant-page",
     "colSpan": 2,
     "rowSpan": 2
   },
@@ -12,18 +12,21 @@
     "id": "keystone-design-system",
     "type": "custom",
     "icon": "tiktok",
-    "color": "#009995",
+    "iconColor": "#009995",
+    "textColor": "#121415",
     "title": "Keystone Design System",
     "description": "The unified design language across TikTok's global business products.",
-    "component": "Keystone",
+    "component": "keystone",
     "href": "https://ifdesign.com/en/winner-ranking/project/keystone-design-system/702971",
     "colSpan": 2,
     "rowSpan": 3
   },
   {
-    "id": "tech-stack",
-    "type": "custom",
-    "component": "TechStack",
+    "id": "resume",
+    "type": "link",
+    "title": "Curriculum Vitae / Resume",
+    "description": "5+ years of full-stack software engineering experience across ToB and ToC ecosystems.",
+    "url": "http://localhost:3000/resume.pdf",
     "colSpan": 2,
     "rowSpan": 1
   }

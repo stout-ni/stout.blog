@@ -1,6 +1,6 @@
 import { bundledLanguages, type BundledLanguage } from "shiki";
 
-import { CodeBlock } from "@/core/components/custom/code-block";
+import { CodeBlock } from "./code-block";
 
 export const InlineCode = (props: React.HTMLAttributes<HTMLElement>) => (
   <code className="rounded-md border px-1.5 py-0.5 font-mono text-sm leading-normal font-normal" {...props} />

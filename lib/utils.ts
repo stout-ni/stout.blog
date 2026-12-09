@@ -25,3 +25,21 @@ export const hasValidPrefix = (url: string, prefixes: string[]) => {
     return normalizedUrl.startsWith(normalizedPrefix);
   });
 };
+
+/**
+ * Replaces placeholders in a string with corresponding values from a replacements object.
+ *
+ * @param text - The string containing placeholders to be replaced.
+ * @param replacements - An object where keys are placeholder names and values are the strings to replace them with.
+ * @returns The string with placeholders replaced by their corresponding values.
+ */
+export const t = (text: string, replacements: Record<string, string | number> = {}) => {
+  let translatedText = text;
+
+  for (const [key, value] of Object.entries(replacements)) {
+    const placeholder = `{${key}}`;
+    translatedText = translatedText.replace(new RegExp(placeholder, "g"), String(value));
+  }
+
+  return translatedText;
+};

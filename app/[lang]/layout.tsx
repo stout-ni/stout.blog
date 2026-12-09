@@ -1,16 +1,16 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { ReactLenis } from "lenis/react";
 import { ThemeProvider } from "next-themes";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { GlobalContextProvider } from "@/core/components/providers/global-context.provider";
 import { getLocale } from "@/lib/locale";
 
+import { Footer } from "./footer";
 import { Header } from "./header";
+import "./globals.css";
 
 import type { Metadata } from "next";
-import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -47,10 +47,8 @@ export default async ({ children, params }: Readonly<LayoutProps<"/[lang]">>) =>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <main>
               <Header />
-              <div className="w-full">{children}</div>
-              <footer>
-                <ReactLenis />
-              </footer>
+              <div className="w-full bg-background">{children}</div>
+              <Footer />
             </main>
           </ThemeProvider>
           <Analytics />

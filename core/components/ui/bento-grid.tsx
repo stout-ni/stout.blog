@@ -14,7 +14,8 @@ interface BentoCardProps extends React.ComponentPropsWithoutRef<"div"> {
   icon?: React.ComponentType<{ className?: string }>;
   description?: string;
   href?: string;
-  color?: string;
+  iconColor?: string;
+  textColor?: string;
 }
 
 function BentoGrid({ children, className, ...props }: BentoGridProps) {
@@ -28,8 +29,18 @@ function BentoGrid({ children, className, ...props }: BentoGridProps) {
   );
 }
 
-function BentoCard({ name, className, background, color, icon: Icon, description, href, ...props }: BentoCardProps) {
-  const variables = { "--theme": color } as React.CSSProperties;
+function BentoCard({
+  name,
+  className,
+  background,
+  icon: Icon,
+  description,
+  href,
+  iconColor,
+  textColor,
+  ...props
+}: BentoCardProps) {
+  const variables = { "--text": textColor, "--icon": iconColor } as React.CSSProperties;
 
   return (
     <div
@@ -51,21 +62,22 @@ function BentoCard({ name, className, background, color, icon: Icon, description
           {Icon && (
             <span
               className={cn(
-                "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(--theme) shadow-sm",
-                color ? "text-white" : "text-foreground",
+                "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-(--icon) shadow-sm",
+                iconColor ? "text-white" : "text-foreground",
               )}
             >
               <Icon className="size-5 fill-current" />
             </span>
           )}
-          {name && <h3 className="text-lg font-semibold">{name}</h3>}
+          {name && <h3 className="text-lg font-semibold text-(--text)">{name}</h3>}
         </div>
-        {description && <p className="text-lg font-semibold lg:text-xl">{description}</p>}
+        {description && <p className="text-lg font-semibold text-(--text) lg:text-xl">{description}</p>}
       </div>
 
       {href && (
         <Link
           className="transition-color absolute inset-0 transform-gpu duration-300 group-hover:bg-black/3 group-hover:dark:bg-neutral-800/10"
+          target="_blank"
           href={href}
         />
       )}

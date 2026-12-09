@@ -1,5 +1,4 @@
-import { VinylRecord } from "@/core/components/custom/vinyl-record";
-import Spotify from "@/core/components/icons/spotify.svg";
+import { VinylRecord } from "@/core/components/ui/vinyl-record";
 import { brandColors } from "@/lib/colors";
 import { hasValidPrefix } from "@/lib/utils";
 
@@ -14,7 +13,6 @@ export const trackHandler: BentoHandler = defineHandler<"link">(
     const { album } = (await fetchTrackInfo(extractTrackId(url))) || {};
 
     return {
-      icon: Spotify,
       color: brandColors.spotify,
       background: <VinylRecord className="absolute inset-0 m-auto w-1/2" cover={album?.images[0].url} />,
     };

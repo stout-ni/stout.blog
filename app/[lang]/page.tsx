@@ -1,6 +1,8 @@
 import { ArticleSection } from "@/core/features/article-section";
 import { CareerSection } from "@/core/features/career-section";
+import { ContactSection } from "@/core/features/contact-section";
 import { HeroSection } from "@/core/features/hero-section";
+import { HobbySection } from "@/core/features/hobby-section";
 
 export default async ({ params }: PageProps<"/[lang]">) => {
   const { lang } = await params;
@@ -13,6 +15,8 @@ export default async ({ params }: PageProps<"/[lang]">) => {
         <Article />
       </ArticleSection>
       <CareerSection />
+      <ContactSection />
+      <HobbySection lang={lang} />
     </div>
   );
 };
