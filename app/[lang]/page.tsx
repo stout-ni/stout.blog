@@ -14,8 +14,8 @@ export default async ({ params }: PageProps<"/[lang]">) => {
       <ArticleSection>
         <Article />
       </ArticleSection>
-      <CareerSection />
-      <ContactSection />
+      <CareerSection lang={lang} />
+      <ContactSection lang={lang} />
       <HobbySection lang={lang} />
     </div>
   );

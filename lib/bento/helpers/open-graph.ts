@@ -1,5 +1,7 @@
 import * as cheerio from "cheerio";
 
+import { hasValidPrefix } from "@/lib/utils";
+
 export type OpenGraphData = {
   title?: string;
   description?: string;
@@ -10,6 +12,8 @@ export type OpenGraphData = {
 };
 
 export const fetchOpenGraphData = async (url: string): Promise<OpenGraphData> => {
+  if (hasValidPrefix(url, ["localhost"])) return { url };
+
   try {
     const response = await fetch(url, {
       next: { revalidate: 24 * 60 * 60 },

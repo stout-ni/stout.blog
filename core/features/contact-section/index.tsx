@@ -3,7 +3,7 @@ import { parseBentoConfig } from "@/lib/bento/types/schema";
 
 import bentoConfig from "./bento.config.json";
 
-export const ContactSection = () => {
+export const ContactSection = ({ lang }: { lang: string }) => {
   const config = parseBentoConfig(bentoConfig);
 
   return (
@@ -16,7 +16,7 @@ export const ContactSection = () => {
         </p>
       </div>
       <div className="grid grid-cols-[1fr_minmax(auto,1080px)_1fr]">
-        <Bento className="col-start-2" config={config} />
+        <Bento className="col-start-2" config={config} lang={lang} />
       </div>
     </section>
   );

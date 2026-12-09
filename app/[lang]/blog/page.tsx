@@ -3,7 +3,9 @@ import { getAllPosts } from "@/lib/posts";
 
 import type { BentoRawItem } from "@/lib/bento/types";
 
-export default async () => {
+export default async ({ params }: PageProps<"/[lang]/blog">) => {
+  const { lang } = await params;
+
   const posts = await getAllPosts();
   const bentoConfig: BentoRawItem[] = posts.map((post) => ({
     type: "blog",
@@ -13,5 +15,5 @@ export default async () => {
     url: `/blog/${post.slug}`,
   }));
 
-  return <Bento config={bentoConfig} />;
+  return <Bento config={bentoConfig} lang={lang} />;
 };
