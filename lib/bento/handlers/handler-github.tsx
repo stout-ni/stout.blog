@@ -1,4 +1,4 @@
-import Github from "@/core/components/icons/github.svg";
+import GithubIcon from "@/core/components/icons/github.svg";
 import { ContributionGraph } from "@/core/components/ui/contribution-graph";
 import { brandColors } from "@/lib/colors";
 
@@ -11,7 +11,7 @@ export const githubHandler: BentoHandler = defineHandler<"identity">(
   (item): item is BentoTypeOf<"identity"> => item.type === "identity" && item.platform === "github",
   async ({ identity }) => ({
     name: "Github",
-    icon: Github,
+    icon: GithubIcon,
     iconColor: brandColors.github,
     background: (
       <ContributionGraph

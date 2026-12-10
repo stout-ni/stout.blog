@@ -17,13 +17,13 @@ export const visitedCountriesHandler: BentoHandler = defineHandler<"custom">(
     const fillColor = [
       "match",
       ["get", "ADM0_A3"] as ExpressionSpecification, // ISO_A3 is -99 for France/Norway, so use ADM0_A3
-      ...VISITED_COUNTRIES.map((country) => [country, "#ffffff"]).flat(),
+      ...VISITED_COUNTRIES.map((country) => [country, "#b45309"]).flat(),
       "rgba(0,0,0,0)",
     ] as DataDrivenPropertyValueSpecification<string>;
 
     return {
       name: t(locale["visited-countries-title"], {
-        x: Math.round((VISITED_COUNTRIES.length / TOTAL_COUNTRIES) * 100),
+        x: ((VISITED_COUNTRIES.length / TOTAL_COUNTRIES) * 100).toFixed(2),
       }),
       description: t(locale["visited-countries-description"], {
         x: VISITED_COUNTRIES.length,

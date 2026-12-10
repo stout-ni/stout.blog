@@ -9,6 +9,7 @@ import { letterboxdHandler } from "./handlers/handler-letterboxd";
 import { linkHandler } from "./handlers/handler-link";
 import { textHandler } from "./handlers/handler-text";
 import { trackHandler } from "./handlers/handler-track";
+import { twitterHandler } from "./handlers/handler-twitter";
 import { visitedCountriesHandler } from "./handlers/handler-visited-countries";
 
 import type { BentoHandler } from "./types";
@@ -26,6 +27,7 @@ export const registry: BentoHandler[] = [
   // identity
   emailHandler,
   githubHandler,
+  twitterHandler,
   // image
   imageHandler,
   // text

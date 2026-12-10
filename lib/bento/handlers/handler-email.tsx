@@ -1,4 +1,4 @@
-import Gmail from "@/core/components/icons/gmail.svg";
+import GmailIcon from "@/core/components/icons/gmail.svg";
 import { brandColors } from "@/lib/colors";
 
 import { defineHandler } from "../helpers/factory";
@@ -9,7 +9,7 @@ export const emailHandler: BentoHandler = defineHandler<"identity">(
   (item): item is BentoTypeOf<"identity"> => item.type === "identity" && item.platform === "email",
   async ({ identity }) => ({
     name: identity,
-    icon: Gmail,
+    icon: GmailIcon,
     iconColor: brandColors.gmail,
     href: `mailto:${identity}`,
   }),

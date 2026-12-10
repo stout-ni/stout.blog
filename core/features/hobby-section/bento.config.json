@@ -1,12 +1,10 @@
 [
   {
     "id": "hobby-anime",
-    "icon": "niconico",
-    "iconColor": "#F09199",
     "type": "link",
     "url": "https://bangumi.tv/user/stout",
-    "colSpan": 2,
-    "rowSpan": 1
+    "colSpan": 1,
+    "rowSpan": 2
   },
   {
     "id": "hobby-travel",
