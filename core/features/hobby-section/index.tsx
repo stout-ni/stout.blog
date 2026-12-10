@@ -8,7 +8,7 @@ export const HobbySection = ({ lang }: { lang: string }) => {
 
   return (
     <section className="flex flex-col items-center px-16 py-16">
-      <div className="mb-16 w-lg space-y-4">
+      <div className="mb-16 max-w-lg space-y-4">
         <h3 className="text-2xl leading-tight font-medium">Beyond the Screen</h3>
         <p className="text-lg leading-relaxed font-medium text-foreground/70">
           Stepping away from code to explore the world on a gap year—collecting stories through cinema, books, heavy

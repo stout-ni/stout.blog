@@ -21,12 +21,19 @@
     "rowSpan": 1
   },
   {
+    "id": "hobby-image",
+    "type": "image",
+    "images": [],
+    "colSpan": 1,
+    "rowSpan": 2
+  },
+  {
     "id": "hobby-films",
     "icon": "letterboxd",
     "title": "Letterboxd",
     "type": "link",
     "url": "https://letterboxd.com/stout_ni/likes/films/",
-    "colSpan": 2,
+    "colSpan": 3,
     "rowSpan": 1
   }
 ]

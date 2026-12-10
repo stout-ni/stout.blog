@@ -8,7 +8,7 @@ export const ContactSection = ({ lang }: { lang: string }) => {
 
   return (
     <section id="contact" className="flex flex-col items-center px-16 py-16">
-      <div className="mb-16 w-lg space-y-4">
+      <div className="mb-16 max-w-lg space-y-4">
         <h3 className="text-2xl leading-tight font-medium">Get in Touch</h3>
         <p className="text-lg leading-relaxed font-medium text-foreground/70">
           Whether you want to discuss distributed systems, swap film recommendations, or grab a sour beer if we're in
