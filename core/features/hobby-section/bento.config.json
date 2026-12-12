@@ -1,0 +1,45 @@
+[
+  {
+    "id": "hobby-anime",
+    "type": "link",
+    "url": "https://bangumi.tv/user/stout",
+    "colSpan": 1,
+    "rowSpan": 2
+  },
+  {
+    "id": "hobby-travel",
+    "type": "custom",
+    "component": "visited-countries",
+    "colSpan": 2,
+    "rowSpan": 2
+  },
+  {
+    "id": "hobby-spotify",
+    "type": "link",
+    "url": "https://open.spotify.com/track/02xhLoVqpGmOqvolgrwM8w?si=a55fbba30bed48e4",
+    "colSpan": 1,
+    "rowSpan": 1
+  },
+  {
+    "id": "hobby-steam",
+    "type": "identity",
+    "platform": "steam",
+    "identity": "stout_ni",
+    "colSpan": 1,
+    "rowSpan": 2
+  },
+  {
+    "id": "hobby-films",
+    "type": "link",
+    "url": "https://letterboxd.com/stout_ni/likes/films/",
+    "colSpan": 2,
+    "rowSpan": 1
+  },
+  {
+    "id": "hobby-image",
+    "type": "image",
+    "images": [],
+    "colSpan": 1,
+    "rowSpan": 1
+  }
+]

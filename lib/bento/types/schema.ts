@@ -2,8 +2,9 @@ import { z } from "zod";
 
 const BaseBentoItem = z.object({
   id: z.string().optional(),
-  color: z.string().optional(),
   icon: z.string().optional(),
+  iconColor: z.string().optional(),
+  textColor: z.string().optional(),
   title: z.string().optional(),
   description: z.string().optional(),
   colSpan: z.number().min(1).max(4).default(1).optional(),
@@ -34,8 +35,9 @@ const LinkItemSchema = BaseBentoItem.extend({
 
 const IdentityItemSchema = BaseBentoItem.extend({
   type: z.literal("identity"),
-  platform: z.enum(["email", "github", "instagram", "twitter"]),
+  platform: z.enum(["email", "github", "instagram", "x", "steam"]),
   identity: z.string(),
+  tweetId: z.string().optional(),
 });
 
 const BlogItemSchema = BaseBentoItem.extend({

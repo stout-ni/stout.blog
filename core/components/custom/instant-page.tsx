@@ -10,7 +10,7 @@ import { GlobalContext } from "@/core/components/providers/global-context.provid
 import { Iphone } from "@/core/components/ui/iphone";
 import { cn } from "@/lib/utils";
 
-export const InstantPage = () => {
+const InstantPage = () => {
   const { locale } = React.useContext(GlobalContext);
 
   return (
@@ -55,3 +55,5 @@ export const InstantPage = () => {
     </div>
   );
 };
+
+export default InstantPage;

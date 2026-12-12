@@ -22,7 +22,7 @@ export const ArticleSection = ({ children }: React.PropsWithChildren) => {
   return (
     <section
       id="intro"
-      className="mt-[100vh] grid h-screen grid-cols-[1fr_minmax(auto,1080px)_1fr] px-16 perspective-dramatic"
+      className="mt-[100vh] grid h-screen grid-cols-[1fr_minmax(auto,768px)_1fr] px-16 perspective-dramatic"
     >
       <motion.div ref={ref} className="col-start-2 text-xl *:mt-8 lg:text-2xl" style={{ filter, transform }}>
         {children}

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "contact-map",
+    "type": "link",
+    "url": "https://www.google.com/maps/place/Kyiv,+02000/@50.446336,30.5168384,12z/data=!4m6!3m5!1s0x40d4cf4ee15a4505:0x764931d2170146fe!8m2!3d50.4503596!4d30.5245025!16zL20vMDJzbjM0?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
+    "colSpan": 1,
+    "rowSpan": 2
+  },
+  {
+    "id": "contact-email",
+    "type": "identity",
+    "platform": "email",
+    "identity": "stout.officejob@gmail.com",
+    "colSpan": 1,
+    "rowSpan": 1
+  },
+  {
+    "id": "contact-github",
+    "type": "identity",
+    "platform": "github",
+    "identity": "stout-ni",
+    "colSpan": 2,
+    "rowSpan": 1
+  },
+  {
+    "id": "contact-linkedin",
+    "icon": "linkedin",
+    "iconColor": "#0077B7",
+    "title": "Ni Sitao",
+    "description": "Software Engineer",
+    "type": "link",
+    "url": "https://linkedin.com/in/ni-sitao",
+    "colSpan": 1,
+    "rowSpan": 1
+  },
+  {
+    "id": "contact-instagram",
+    "type": "identity",
+    "platform": "instagram",
+    "identity": "stout.ni",
+    "colSpan": 2,
+    "rowSpan": 2
+  },
+  {
+    "id": "contact-x",
+    "type": "identity",
+    "platform": "x",
+    "identity": "stout_ni",
+    "tweetId": "2131615767481172280",
+    "colSpan": 2,
+    "rowSpan": 1
+  }
+]

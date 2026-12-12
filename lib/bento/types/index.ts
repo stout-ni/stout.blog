@@ -12,8 +12,15 @@ export interface BentoResolvedItem<T extends BentoType, V extends any> {
   payload: V;
 }
 
-export type BentoHandler = (item: BentoRawItem) => Promise<Partial<BentoCardProps> | null>;
+export type BentoHandlerContext = {
+  lang: string;
+};
+export type BentoHandler = (
+  item: BentoRawItem,
+  context: BentoHandlerContext,
+) => Promise<Partial<BentoCardProps> | null>;
 export type BentoHandlerMatch<T extends BentoType> = (item: BentoRawItem) => item is BentoTypeOf<T>;
 export type BentoHandlerExecute<T extends BentoType> = (
   item: BentoTypeOf<T>,
+  context: BentoHandlerContext,
 ) => Promise<Partial<BentoCardProps> | null>;

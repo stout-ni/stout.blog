@@ -11,8 +11,8 @@ import {
 
 const NAVIGATION_ITEMS = [
   { label: "Introduction", href: "/#intro" },
-  { label: "Grab a Pint", href: "/#contact" },
-  { label: "Field Notes", href: "/blog" },
+  { label: "Contact", href: "/#contact" },
+  { label: "Blog", href: "/blog" },
 ];
 
 export const Header = () => (

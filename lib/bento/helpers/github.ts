@@ -1,12 +1,18 @@
 import { env } from "@/lib/env";
 
+export type GithubContributionLevel =
+  | "NONE"
+  | "FIRST_QUARTILE"
+  | "SECOND_QUARTILE"
+  | "THIRD_QUARTILE"
+  | "FOURTH_QUARTILE";
 export interface GithubContributionGraph {
   totalContributions: number;
   weeks: {
     contributionDays: {
       date: string;
       contributionCount: number;
-      color: string;
+      contributionLevel: GithubContributionLevel;
     }[];
   }[];
 }
@@ -30,7 +36,7 @@ export const fetchContributionGraph = async (username: string): Promise<GithubCo
                 contributionDays {
                   date
                   contributionCount
-                  color
+                  contributionLevel
                 }
               }
             }

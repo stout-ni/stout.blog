@@ -1,0 +1,25 @@
+export const TOTAL_COUNTRIES = 195;
+
+export const VISITED_COUNTRIES = [
+  "CHN",
+  "JPN",
+  "MYA",
+  "AUS",
+  "FRA",
+  "USA",
+  "IDN",
+  "VNM",
+  "THA",
+  "BEL",
+  "DEU",
+  "CZE",
+  "POL",
+  "UKR",
+  "MDA",
+  "ROU",
+  "HUN",
+  "HRV",
+  "BIH",
+  "SRB",
+  "BGR",
+];

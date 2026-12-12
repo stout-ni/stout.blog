@@ -1,9 +1,9 @@
 import { X, ChevronDown, Check, User2, Edit } from "lucide-react";
 
-import Suggestion from "@/core/components/icons/keystone-suggestion.svg";
+import SuggestionIcon from "@/core/components/icons/keystone-suggestion.svg";
 import { cn } from "@/lib/utils";
 
-export const Keystone = () => {
+const Keystone = () => {
   return (
     <div className="group relative size-full bg-[#d7f2f0] text-[#121415]">
       <div className="relative z-0 size-full">
@@ -106,7 +106,7 @@ export const Keystone = () => {
         </div>
 
         <div role="alert" className="flex gap-x-4 rounded-sm border-s-2 border-[#8078F6] bg-[#F8F8F9] p-4">
-          <Suggestion className="size-4 shrink-0" />
+          <SuggestionIcon className="size-4 shrink-0" />
           <div className="flex flex-col gap-y-2">
             <span className="text-sm font-medium">Suggestion</span>
             <span className="text-xs">To get sufficient delivery, we suggest a minimal bid setting above 20.</span>
@@ -135,3 +135,5 @@ export const Keystone = () => {
     </div>
   );
 };
+
+export default Keystone;

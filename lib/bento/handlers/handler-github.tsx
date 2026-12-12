@@ -1,5 +1,5 @@
-import { ContributionGraph } from "@/core/components/custom/contribution-graph";
-import Github from "@/core/components/icons/github.svg";
+import GithubIcon from "@/core/components/icons/github.svg";
+import { ContributionGraph } from "@/core/components/ui/contribution-graph";
 import { brandColors } from "@/lib/colors";
 
 import { defineHandler } from "../helpers/factory";
@@ -9,15 +9,27 @@ import type { BentoHandler, BentoTypeOf } from "../types";
 
 export const githubHandler: BentoHandler = defineHandler<"identity">(
   (item): item is BentoTypeOf<"identity"> => item.type === "identity" && item.platform === "github",
-  async ({ identity }) => ({
-    name: "Github",
-    icon: Github,
-    color: brandColors.github,
-    background: (
-      <ContributionGraph
-        className="absolute inset-y-6 inset-e-6 m-auto"
-        data={await fetchContributionGraph(identity)}
-      />
-    ),
-  }),
+  async ({ identity }) => {
+    const data = await fetchContributionGraph(identity);
+
+    return {
+      name: identity,
+      icon: GithubIcon,
+      iconColor: brandColors.github,
+      href: `https://github.com/${identity}`,
+      background: (
+        <div className="size-full p-6">
+          <div className="flex h-full flex-col gap-2 pt-10">
+            <ContributionGraph className="flex-1" data={data} />
+            <div className="flex items-center justify-end">
+              <p className="space-x-1 align-baseline">
+                <span className="font-mono text-sm font-semibold">{data?.totalContributions}</span>
+                <span className="text-xs text-foreground/60">contributions</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      ),
+    };
+  },
 );
