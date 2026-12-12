@@ -37,6 +37,9 @@ metalness
 slerp
 oklch
 frameloop
+nvmrc
+nextjs
+pipefail
 
 
 
