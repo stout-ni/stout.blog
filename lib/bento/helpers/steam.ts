@@ -9,6 +9,7 @@ const STEAM_API_BASE = "https://api.steampowered.com";
 const STEAM_CDN_BASE = "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps";
 const STEAM_ID64_PATTERN = /^\d{17}$/;
 const DEFAULT_GAME_LIMIT = 4;
+const REQUEST_TIMEOUT_MS = 8_000;
 
 export interface SteamGame {
   appid: number;
@@ -49,7 +50,7 @@ const resolveSteamId = async (identity: string, apiKey: string): Promise<string 
   url.searchParams.set("vanityurl", identity);
   url.searchParams.set("url_type", "1");
 
-  const response = await fetch(url);
+  const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
   if (!response.ok) {
     console.error(`Steam ResolveVanityURL failed (${response.status}):`, await response.text());
     return null;
@@ -80,6 +81,10 @@ export const fetchSteamProfile = async (
   cacheTag(`steam-profile-${identity}`);
 
   const apiKey = env.STEAM_API_KEY;
+  if (!apiKey) {
+    console.warn("STEAM_API_KEY is not configured; skipping Steam API request.");
+    return null;
+  }
 
   try {
     const steamId = await resolveSteamId(identity, apiKey);
@@ -100,7 +105,11 @@ export const fetchSteamProfile = async (
     ownedUrl.searchParams.set("include_appinfo", "true");
     ownedUrl.searchParams.set("include_played_free_games", "true");
 
-    const [summaryRes, recentRes, ownedRes] = await Promise.all([fetch(summaryUrl), fetch(recentUrl), fetch(ownedUrl)]);
+    const [summaryRes, recentRes, ownedRes] = await Promise.all([
+      fetch(summaryUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) }),
+      fetch(recentUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) }),
+      fetch(ownedUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) }),
+    ]);
 
     if (!summaryRes.ok) {
       console.error(`Steam GetPlayerSummaries failed (${summaryRes.status}):`, await summaryRes.text());
@@ -108,7 +117,7 @@ export const fetchSteamProfile = async (
     }
 
     const { response: summaryData } = await summaryRes.json();
-    const player = summaryData.players[0];
+    const player = summaryData?.players?.[0];
     if (!player) return null;
 
     const gamesById = new Map<number, SteamGame>();

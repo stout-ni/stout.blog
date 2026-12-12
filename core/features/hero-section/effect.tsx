@@ -23,7 +23,6 @@ const getAsciiAtlasTexture = (characters: string[], fontSize = 64): THREE.Canvas
   const canvasHeight = charHeight;
 
   if (typeof document === "undefined") {
-    // Return empty fallback texture on SSR
     const dummyCanvas = {} as HTMLCanvasElement;
     return new THREE.CanvasTexture(dummyCanvas);
   }
@@ -61,28 +60,26 @@ const getAsciiAtlasTexture = (characters: string[], fontSize = 64): THREE.Canvas
 };
 
 export const AsciiDitherEffect = ({
-  pointer,
-  isHovered,
+  pointerRef,
+  isHoveredRef,
   cellSize = 10,
 }: {
-  pointer: [number, number];
-  isHovered: boolean;
+  pointerRef: React.RefObject<[number, number]>;
+  isHoveredRef: React.RefObject<boolean>;
   cellSize?: number;
 }) => {
   const { resolvedTheme } = useTheme();
-
   const { gl, scene, camera, size } = useThree();
 
   const hoverFactorRef = React.useRef(0);
 
   const asciiTexture = React.useMemo(() => getAsciiAtlasTexture(ASCII_CHARS, 64), []);
-  const { quadScene, quadCamera, material, renderTarget } = React.useMemo(() => {
-    // Fullscreen Quad Scene & Material
+  const { quadScene, quadCamera, geometry, material, renderTarget } = React.useMemo(() => {
     const target = new THREE.WebGLRenderTarget(1, 1, {
       minFilter: THREE.LinearFilter,
       magFilter: THREE.LinearFilter,
       format: THREE.RGBAFormat,
-      type: THREE.HalfFloatType,
+      type: THREE.UnsignedByteType,
     });
 
     const mat = new THREE.ShaderMaterial({
@@ -108,22 +105,20 @@ export const AsciiDitherEffect = ({
 
     const qScene = new THREE.Scene();
     const qCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-    const geometry = new THREE.PlaneGeometry(2, 2);
-    const mesh = new THREE.Mesh(geometry, mat);
+    const quadGeometry = new THREE.PlaneGeometry(2, 2);
+    const mesh = new THREE.Mesh(quadGeometry, mat);
     qScene.add(mesh);
 
-    return { quadScene: qScene, quadCamera: qCam, material: mat, renderTarget: target };
+    return { quadScene: qScene, quadCamera: qCam, geometry: quadGeometry, material: mat, renderTarget: target };
   }, [asciiTexture, cellSize]);
 
-  // Smooth hover transition
   useFrame((_, delta) => {
-    const targetHover = isHovered ? 1.0 : 0.0;
+    const targetHover = isHoveredRef.current ? 1.0 : 0.0;
     hoverFactorRef.current = THREE.MathUtils.damp(hoverFactorRef.current, targetHover, 8, delta);
 
     material.uniforms.uHover.value = hoverFactorRef.current;
-    if (pointer) {
-      material.uniforms.uMouse.value.set(pointer[0], pointer[1]);
-    }
+    const [pointerX, pointerY] = pointerRef.current;
+    material.uniforms.uMouse.value.set(pointerX, pointerY);
 
     // Pass 1: Render 3D Scene into Render Target
     gl.setRenderTarget(renderTarget);
@@ -136,11 +131,18 @@ export const AsciiDitherEffect = ({
 
   React.useEffect(() => {
     return () => {
-      renderTarget.dispose();
-      material.dispose();
       asciiTexture.dispose();
     };
-  }, [renderTarget, material, asciiTexture]);
+  }, [asciiTexture]);
+
+  React.useEffect(() => {
+    return () => {
+      geometry.dispose();
+      material.dispose();
+      renderTarget.dispose();
+    };
+  }, [geometry, material, renderTarget]);
+
   // Synchronize shader colors when light/dark theme toggles
   React.useEffect(() => {
     if (resolvedTheme !== "light" && resolvedTheme !== "dark") return;
@@ -148,11 +150,12 @@ export const AsciiDitherEffect = ({
     material.uniforms.uBaseColor.value.set(COLOR_VARIABLES.baseColor[resolvedTheme]);
     material.uniforms.uAmberColor.value.set(COLOR_VARIABLES.amberColor[resolvedTheme]);
   }, [resolvedTheme, material]);
+
   // Resize handler
   React.useEffect(() => {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = Math.floor(size.width * dpr);
-    const height = Math.floor(size.height * dpr);
+    const width = Math.max(1, Math.floor(size.width * dpr));
+    const height = Math.max(1, Math.floor(size.height * dpr));
 
     renderTarget.setSize(width, height);
     material.uniforms.uResolution.value.set(width, height);

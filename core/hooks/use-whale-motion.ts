@@ -20,6 +20,14 @@ export const useWhaleMotion = ({
   const fallbackMotion = useMotionValue(0);
   const progress = scrollProgressMotion ?? fallbackMotion;
 
+  const primaryAction = React.useMemo(() => {
+    for (const key in actions) {
+      if (Object.hasOwn(actions, key) && actions[key]) return actions[key];
+    }
+
+    return null;
+  }, [actions]);
+
   // Timeline stage mappings:
   // Stage 1 (0 to 100vh -> progress 0.0 to 0.5): Head turns from left to top, scales up (1.0 -> 1.4x)
   // Stage 2 (100vh to 200vh -> progress 0.5 to 1.0): Swims up off-screen, scales down (1.4x -> 0.55x)
@@ -45,7 +53,7 @@ export const useWhaleMotion = ({
   useFrame((state, delta) => {
     if (!targetRef.current) return;
 
-    const t = state.clock.getElapsedTime();
+    const elapsed = state.clock.getElapsedTime();
     const currentProgress = progress.get();
 
     // 1. Calculate smoothed scroll velocity for velocity-responsive propulsion
@@ -55,14 +63,11 @@ export const useWhaleMotion = ({
 
     // Dynamic swim frequency: accelerates naturally during active scrolling
     const swimSpeed = 1.3 + scrollVelocity.current * 1.6;
-    const swimPhase = t * swimSpeed;
+    const swimPhase = elapsed * swimSpeed;
 
-    // 2. Biomechanical Cetacean Undulations:
-    // Dorsoventral vertical heave (harmonic up-and-down fluke motion)
+    // 2. Biomechanical Cetacean Undulations
     const heave = Math.sin(swimPhase) * (0.05 + scrollVelocity.current * 0.08);
-    // Pitch wave (leads heave by 90deg for organic propulsion)
     const pitchWave = Math.cos(swimPhase) * (0.04 + scrollVelocity.current * 0.06);
-    // Lateral yaw & roll banking sway
     const yawSway = Math.sin(swimPhase * 0.5) * 0.035;
     const rollSway = Math.cos(swimPhase * 0.5) * 0.04;
 
@@ -91,12 +96,10 @@ export const useWhaleMotion = ({
     targetRef.current.position.copy(smoothPos.current);
     targetRef.current.rotation.set(smoothRot.current.x, smoothRot.current.y, smoothRot.current.z, "YXZ");
 
-    // 6. Velocity-Responsive Tail Fluke Speed
-    const actionKey = Object.keys(actions)[0];
-    const activeAction = actions[actionKey];
-    if (activeAction) {
+    // 5. Velocity-Responsive Tail Fluke Speed
+    if (primaryAction) {
       const targetTimeScale = THREE.MathUtils.clamp(0.85 + scrollVelocity.current * 0.9, 0.75, 2.4);
-      activeAction.timeScale = THREE.MathUtils.damp(activeAction.timeScale, targetTimeScale, 3.0, delta);
+      primaryAction.timeScale = THREE.MathUtils.damp(primaryAction.timeScale, targetTimeScale, 3.0, delta);
     }
   });
 };

@@ -1,4 +1,9 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+
 import { env } from "@/lib/env";
+
+const REQUEST_TIMEOUT_MS = 8_000;
 
 export type GithubContributionLevel =
   | "NONE"
@@ -17,51 +22,65 @@ export interface GithubContributionGraph {
   }[];
 }
 
-export interface GithubLanguageUsage {
-  name: string;
-  color: string;
-  size: number;
-  percentage: number;
-}
-
-export const fetchContributionGraph = async (username: string): Promise<GithubContributionGraph | null> => {
-  try {
-    const query = `
-      query($username: String!) {
-        user(login: $username) {
-          contributionsCollection {
-            contributionCalendar {
-              totalContributions
-              weeks {
-                contributionDays {
-                  date
-                  contributionCount
-                  contributionLevel
-                }
-              }
+const CONTRIBUTIONS_QUERY = `
+  query($username: String!) {
+    user(login: $username) {
+      contributionsCollection {
+        contributionCalendar {
+          totalContributions
+          weeks {
+            contributionDays {
+              date
+              contributionCount
+              contributionLevel
             }
           }
         }
       }
-    `;
+    }
+  }
+`;
 
+export const fetchContributionGraph = async (username: string): Promise<GithubContributionGraph | null> => {
+  "use cache";
+
+  cacheLife("hours");
+  cacheTag("github-contributions", `github-contributions-${username}`);
+
+  const token = env.GITHUB_TOKEN;
+  if (!token) {
+    console.warn("GITHUB_TOKEN is not configured; skipping GitHub contributions request.");
+    return null;
+  }
+
+  try {
     const response = await fetch("https://api.github.com/graphql", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
       },
-      body: JSON.stringify({ query, variables: { username } }),
-      next: {
-        revalidate: 60 * 60,
-      },
+      body: JSON.stringify({ query: CONTRIBUTIONS_QUERY, variables: { username } }),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
 
-    const { data } = await response.json();
-    const calendar = data.user?.contributionsCollection?.contributionCalendar;
-
-    if (!calendar) {
+    if (!response.ok) {
+      console.error(`GitHub GraphQL request failed (${response.status}):`, await response.text());
       return null;
     }
+
+    const payload = (await response.json()) as {
+      data?: {
+        user?: {
+          contributionsCollection?: {
+            contributionCalendar?: GithubContributionGraph;
+          };
+        };
+      };
+    };
+
+    const calendar = payload.data?.user?.contributionsCollection?.contributionCalendar;
+    if (!calendar) return null;
 
     return {
       totalContributions: calendar.totalContributions,

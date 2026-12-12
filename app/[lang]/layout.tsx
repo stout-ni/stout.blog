@@ -4,6 +4,8 @@ import { ThemeProvider } from "next-themes";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { GlobalContextProvider } from "@/core/components/providers/global-context.provider";
+import { SmoothScrollProvider } from "@/core/components/providers/smooth-scroll.provider";
+import { LOCALES } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 
 import { Footer } from "./footer";
@@ -22,9 +24,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const generateStaticParams = async () => {
-  return [{ lang: "en" }, { lang: "zh" }];
-};
+export const generateStaticParams = async () => LOCALES.map((lang) => ({ lang }));
 
 export const generateMetadata = async ({ params }: LayoutProps<"/[lang]">): Promise<Metadata> => {
   const { lang } = await params;
@@ -45,11 +45,13 @@ export default async ({ children, params }: Readonly<LayoutProps<"/[lang]">>) =>
       <body className="min-h-screen">
         <GlobalContextProvider lang={lang} locale={locale}>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-            <main>
-              <Header />
-              <div className="w-full bg-background">{children}</div>
-              <Footer />
-            </main>
+            <SmoothScrollProvider>
+              <main>
+                <Header />
+                <div className="w-full bg-background">{children}</div>
+                <Footer />
+              </main>
+            </SmoothScrollProvider>
           </ThemeProvider>
           <Analytics />
           <SpeedInsights />

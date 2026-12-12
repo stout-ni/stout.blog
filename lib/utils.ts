@@ -3,43 +3,60 @@ import { twMerge } from "tailwind-merge";
 
 export const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-/**
- * Checks if a URL starts with any of the provided prefixes.
- *
- * @param url - The URL to validate.
- * @param prefixes - An array of valid prefix strings.
- * @returns True if the URL starts with at least one prefix, otherwise false.
- */
-export const hasValidPrefix = (url: string, prefixes: string[]) => {
-  if (!url || !prefixes || prefixes.length === 0) {
-    return false;
+const PROTOCOL_PATTERN = /^[a-z][a-z0-9+.-]*:\/\//i;
+
+const toUrl = (raw: string): URL | null => {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  const candidate = trimmed.startsWith("//")
+    ? `https:${trimmed}`
+    : PROTOCOL_PATTERN.test(trimmed)
+      ? trimmed
+      : `https://${trimmed}`;
+
+  try {
+    return new URL(candidate);
+  } catch {
+    return null;
   }
+};
 
-  // Removes protocol-relative from the start
-  const stripProtocol = (str: string) => str.replace(/^(?:https?:)?\/\//i, "");
+/**
+ * Checks if a URL matches any of the provided host (+ optional path) prefixes.
+ * Prevents hostname-prefix spoofing (e.g. `bangumi.tv.evil.com` will NOT match `bangumi.tv`).
+ */
+export const hasValidPrefix = (url: string, prefixes: readonly string[]): boolean => {
+  if (!url || prefixes.length === 0) return false;
 
-  const normalizedUrl = stripProtocol(url);
+  const parsedUrl = toUrl(url);
+  if (!parsedUrl) return false;
+
+  const urlHost = parsedUrl.hostname.toLowerCase();
+  const urlPath = parsedUrl.pathname;
 
   return prefixes.some((prefix) => {
-    const normalizedPrefix = stripProtocol(prefix);
-    return normalizedUrl.startsWith(normalizedPrefix);
+    const parsedPrefix = toUrl(prefix);
+    if (!parsedPrefix) return false;
+
+    const prefixHost = parsedPrefix.hostname.toLowerCase();
+    if (urlHost !== prefixHost) return false;
+
+    const prefixPath = parsedPrefix.pathname;
+    if (!prefixPath || prefixPath === "/") return true;
+
+    const normalizedPrefixPath = prefixPath.endsWith("/") ? prefixPath.slice(0, -1) : prefixPath;
+    return urlPath === normalizedPrefixPath || urlPath.startsWith(`${normalizedPrefixPath}/`);
   });
 };
 
+export const isExternalHref = (href: string): boolean =>
+  /^(?:https?:|mailto:|tel:)/i.test(href) || href.startsWith("//");
+
 /**
- * Replaces placeholders in a string with corresponding values from a replacements object.
- *
- * @param text - The string containing placeholders to be replaced.
- * @param replacements - An object where keys are placeholder names and values are the strings to replace them with.
- * @returns The string with placeholders replaced by their corresponding values.
+ * Replaces `{key}` placeholders in a template string with values from `replacements`.
  */
-export const t = (text: string, replacements: Record<string, string | number> = {}) => {
-  let translatedText = text;
-
-  for (const [key, value] of Object.entries(replacements)) {
-    const placeholder = `{${key}}`;
-    translatedText = translatedText.replace(new RegExp(placeholder, "g"), String(value));
-  }
-
-  return translatedText;
-};
+export const t = (text: string, replacements: Record<string, string | number> = {}): string =>
+  text.replace(/\{([^{}]+)\}/g, (match, key: string) =>
+    Object.hasOwn(replacements, key) ? String(replacements[key]) : match,
+  );

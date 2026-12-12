@@ -1,11 +1,25 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-import { getAllSlugs } from "@/lib/posts";
+import { getAllSlugs, getPostMeta } from "@/lib/posts";
+
+import type { Metadata } from "next";
 
 export const generateStaticParams = () => getAllSlugs().map((slug) => ({ slug }));
 
-export default async ({ params }: { params: Promise<{ slug: string }> }) => {
+export const generateMetadata = async ({ params }: PageProps<"/[lang]/blog/[slug]">): Promise<Metadata> => {
+  const { slug } = await params;
+  const post = await getPostMeta(slug);
+
+  if (!post) return {};
+
+  return {
+    title: post.title,
+    description: post.description,
+  };
+};
+
+export default async ({ params }: PageProps<"/[lang]/blog/[slug]">) => {
   const { slug } = await params;
   const slugs = getAllSlugs();
 
@@ -16,11 +30,13 @@ export default async ({ params }: { params: Promise<{ slug: string }> }) => {
   const { metadata, default: Content } = await import(`@/content/${slug}.mdx`);
 
   return (
-    <div className="grid grid-cols-[1fr_minmax(auto,768px)_1fr]">
+    <div className="grid grid-cols-[1fr_minmax(auto,768px)_1fr] px-6 sm:px-8">
       <article className="col-start-2 flex w-full flex-col items-stretch">
         <div className="flex min-h-[clamp(250px,50dvh,375px)] flex-col justify-end">
           <h1 className="text-4xl font-bold">{metadata.title}</h1>
-          <time className="mt-2 block text-sm text-muted-foreground">{metadata.created}</time>
+          <time dateTime={metadata.created} className="mt-2 block text-sm text-muted-foreground">
+            {metadata.created}
+          </time>
           {metadata.description && <p className="mt-2 text-lg text-muted-foreground">{metadata.description}</p>}
         </div>
 
@@ -31,7 +47,7 @@ export default async ({ params }: { params: Promise<{ slug: string }> }) => {
               alt={metadata.title}
               fill
               className="object-cover"
-              sizes="(max-width: 672px) 100vw, 672px"
+              sizes="(max-width: 768px) 100vw, 768px"
             />
           </div>
         )}

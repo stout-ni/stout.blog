@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { cn } from "@/lib/utils";
+import { cn, isExternalHref } from "@/lib/utils";
 
 interface BentoGridProps extends React.ComponentPropsWithoutRef<"div"> {
   children: React.ReactNode;
@@ -41,12 +41,12 @@ function BentoCard({
   ...props
 }: BentoCardProps) {
   const variables = { "--text": textColor, "--icon": iconColor } as React.CSSProperties;
+  const isExternal = href ? isExternalHref(href) : false;
 
   return (
     <div
-      key={name}
       className={cn(
-        "group transition-color relative flex flex-col justify-between overflow-hidden rounded-2xl duration-300",
+        "group relative flex flex-col justify-between overflow-hidden rounded-2xl transition-colors duration-300",
         // light styles
         "bg-background [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]",
         // dark styles
@@ -76,8 +76,10 @@ function BentoCard({
 
       {href && (
         <Link
-          className="transition-color absolute inset-0 transform-gpu duration-300 group-hover:bg-black/3 group-hover:dark:bg-neutral-800/10"
-          target="_blank"
+          aria-label={name ?? description ?? href}
+          className="absolute inset-0 transform-gpu transition-colors duration-300 group-hover:bg-black/3 group-hover:dark:bg-neutral-800/10"
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
           href={href}
         />
       )}

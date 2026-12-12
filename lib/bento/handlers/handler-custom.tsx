@@ -1,14 +1,28 @@
+import InstantPage from "@/core/components/custom/instant-page";
+import Keystone from "@/core/components/custom/keystone";
+import Resume from "@/core/components/custom/resume";
+
 import { defineHandler } from "../helpers/factory";
 
-import type { BentoHandler, BentoTypeOf } from "../types";
+import type { BentoHandler, BentoHandlerContext, BentoTypeOf } from "../types";
+import type { CustomComponentName } from "../types/schema";
+
+type StandardCustomComponent = Exclude<CustomComponentName, "visited-countries">;
+
+const CUSTOM_COMPONENTS: Record<StandardCustomComponent, React.ComponentType<BentoHandlerContext>> = {
+  "instant-page": InstantPage,
+  keystone: Keystone,
+  resume: Resume,
+};
 
 export const customHandler: BentoHandler = defineHandler<"custom">(
-  (item): item is BentoTypeOf<"custom"> => item.type === "custom",
+  (item): item is BentoTypeOf<"custom"> => item.type === "custom" && item.component !== "visited-countries",
   async ({ component }, context) => {
-    const Background = component ? (await import(`@/core/components/custom/${component}`))?.default : undefined;
+    if (component === "visited-countries") return null;
 
+    const Background = CUSTOM_COMPONENTS[component];
     return {
-      background: Background ? <Background {...context} /> : <></>,
+      background: <Background {...context} />,
     };
   },
 );

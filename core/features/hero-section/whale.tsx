@@ -14,11 +14,11 @@ const BASE_SCALE = 0.15;
 
 export const Whale = ({
   scrollProgressMotion,
-  onHoverChange,
+  isHoveredRef,
   onLoaded,
 }: {
   scrollProgressMotion?: MotionValue<number>;
-  onHoverChange: (hovered: boolean) => void;
+  isHoveredRef: React.RefObject<boolean>;
   onLoaded?: () => void;
 }) => {
   const groupRef = React.useRef<THREE.Group>(null);
@@ -41,7 +41,7 @@ export const Whale = ({
   // Auto-play model skeletal animation
   React.useEffect(() => {
     const animationName = Object.keys(actions)[0];
-    const action = actions[animationName];
+    const action = animationName ? actions[animationName] : null;
 
     if (action) {
       action.reset().fadeIn(1).play();
@@ -52,28 +52,41 @@ export const Whale = ({
     };
   }, [actions]);
 
-  // Override raw GLTF materials with low metalness to ensure diffuse reflectance in ASCII shading
+  // Override raw GLTF materials with a single shared diffuse material and dispose on unmount
   React.useEffect(() => {
+    const overrideMaterial = new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.35,
+      metalness: 0.1,
+    });
+
+    const originalMaterials = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
+
     scene.traverse((child) => {
-      if ((child as THREE.Mesh).isMesh) {
-        (child as THREE.Mesh).material = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          roughness: 0.35,
-          metalness: 0.1,
-        });
+      const mesh = child as THREE.Mesh;
+      if (mesh.isMesh) {
+        originalMaterials.set(mesh, mesh.material);
+        mesh.material = overrideMaterial;
       }
     });
+
+    return () => {
+      originalMaterials.forEach((originalMaterial, mesh) => {
+        mesh.material = originalMaterial;
+      });
+      overrideMaterial.dispose();
+    };
   }, [scene]);
 
   return (
     <group
       ref={groupRef}
-      onPointerEnter={(e) => {
-        e.stopPropagation();
-        onHoverChange(true);
+      onPointerEnter={(event) => {
+        event.stopPropagation();
+        isHoveredRef.current = true;
       }}
       onPointerLeave={() => {
-        onHoverChange(false);
+        isHoveredRef.current = false;
       }}
     >
       <Center>
