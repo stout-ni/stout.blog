@@ -4,6 +4,7 @@
 [![Forks][forks-shield]][forks-url]
 [![Stargazers][stars-shield]][stars-url]
 [![Issues][issues-shield]][issues-url]
+[![License][license-shield]][license-url]
 [![LinkedIn][linkedin-shield]][linkedin-url]
 
 <!-- PROJECT LOGO -->
@@ -41,6 +42,7 @@
       </ul>
     </li>
     <li><a href="#usage">Usage</a></li>
+    <li><a href="#license">License</a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
@@ -113,6 +115,14 @@ Common scripts defined in `package.json`:
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
+<!-- LICENSE -->
+
+## License
+
+Copyright © 2026 Sitao Ni. Source code is available strictly for personal study and reference. Hosting, deploying, redistributing, or commercial use is not permitted. See [LICENSE](LICENSE) for details.
+
+<p align="right">(<a href="#readme-top">back to top</a>)</p>
+
 <!-- CONTACT -->
 
 ## Contact
@@ -133,6 +143,8 @@ Project Link: [https://github.com/stout-ni/stout.blog](https://github.com/stout-
 [stars-url]: https://github.com/stout-ni/stout.blog/stargazers
 [issues-shield]: https://img.shields.io/github/issues/stout-ni/stout.blog.svg?style=for-the-badge
 [issues-url]: https://github.com/stout-ni/stout.blog/issues
+[license-shield]: https://img.shields.io/badge/License-Study_Only_(No_Hosting)-lightgrey.svg?style=for-the-badge
+[license-url]: LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://linkedin.com/in/ni-sitao
 [Next.js]: https://img.shields.io/badge/next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white
