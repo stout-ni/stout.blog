@@ -23,10 +23,8 @@
   },
   {
     "id": "resume",
-    "type": "link",
-    "title": "Curriculum Vitae / Resume",
-    "description": "5+ years of full-stack software engineering experience across ToB and ToC ecosystems.",
-    "url": "http://localhost:3000/resume.pdf",
+    "type": "custom",
+    "component": "resume",
     "colSpan": 2,
     "rowSpan": 1
   }

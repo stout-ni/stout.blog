@@ -21,19 +21,25 @@
     "rowSpan": 1
   },
   {
-    "id": "hobby-image",
-    "type": "image",
-    "images": [],
+    "id": "hobby-steam",
+    "type": "identity",
+    "platform": "steam",
+    "identity": "stout_ni",
     "colSpan": 1,
     "rowSpan": 2
   },
   {
     "id": "hobby-films",
-    "icon": "letterboxd",
-    "title": "Letterboxd",
     "type": "link",
     "url": "https://letterboxd.com/stout_ni/likes/films/",
-    "colSpan": 3,
+    "colSpan": 2,
+    "rowSpan": 1
+  },
+  {
+    "id": "hobby-image",
+    "type": "image",
+    "images": [],
+    "colSpan": 1,
     "rowSpan": 1
   }
 ]

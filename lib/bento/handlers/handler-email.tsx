@@ -8,7 +8,7 @@ import type { BentoHandler, BentoTypeOf } from "../types";
 export const emailHandler: BentoHandler = defineHandler<"identity">(
   (item): item is BentoTypeOf<"identity"> => item.type === "identity" && item.platform === "email",
   async ({ identity }) => ({
-    name: identity,
+    name: "Mail me",
     icon: GmailIcon,
     iconColor: brandColors.gmail,
     href: `mailto:${identity}`,

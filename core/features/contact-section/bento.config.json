@@ -3,15 +3,15 @@
     "id": "contact-map",
     "type": "link",
     "url": "https://www.google.com/maps/place/Kyiv,+02000/@50.446336,30.5168384,12z/data=!4m6!3m5!1s0x40d4cf4ee15a4505:0x764931d2170146fe!8m2!3d50.4503596!4d30.5245025!16zL20vMDJzbjM0?entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D",
-    "colSpan": 2,
-    "rowSpan": 1
+    "colSpan": 1,
+    "rowSpan": 2
   },
   {
     "id": "contact-email",
     "type": "identity",
     "platform": "email",
     "identity": "stout.officejob@gmail.com",
-    "colSpan": 2,
+    "colSpan": 1,
     "rowSpan": 1
   },
   {
@@ -19,8 +19,16 @@
     "type": "identity",
     "platform": "github",
     "identity": "stout-ni",
+    "colSpan": 2,
+    "rowSpan": 1
+  },
+  {
+    "id": "contact-twitter",
+    "type": "identity",
+    "platform": "twitter",
+    "identity": "stout_ni",
     "colSpan": 1,
-    "rowSpan": 2
+    "rowSpan": 1
   },
   {
     "id": "contact-instagram",
@@ -31,11 +39,13 @@
     "rowSpan": 2
   },
   {
-    "id": "contact-twitter",
+    "id": "contact-linkedin",
+    "icon": "linkedin",
+    "iconColor": "#0077B7",
     "type": "identity",
-    "platform": "twitter",
-    "identity": "stout_ni",
-    "colSpan": 1,
-    "rowSpan": 2
+    "platform": "linkedin",
+    "identity": "ni-sitao",
+    "colSpan": 2,
+    "rowSpan": 1
   }
 ]
