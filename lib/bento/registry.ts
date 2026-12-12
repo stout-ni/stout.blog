@@ -5,13 +5,14 @@ import { customHandler } from "./handlers/handler-custom";
 import { emailHandler } from "./handlers/handler-email";
 import { githubHandler } from "./handlers/handler-github";
 import { imageHandler } from "./handlers/handler-image";
+import { instagramHandler } from "./handlers/handler-instagram";
 import { letterboxdHandler } from "./handlers/handler-letterboxd";
 import { linkHandler } from "./handlers/handler-link";
 import { steamHandler } from "./handlers/handler-steam";
 import { textHandler } from "./handlers/handler-text";
 import { trackHandler } from "./handlers/handler-track";
-import { twitterHandler } from "./handlers/handler-twitter";
 import { visitedCountriesHandler } from "./handlers/handler-visited-countries";
+import { xHandler } from "./handlers/handler-x";
 
 import type { BentoHandler } from "./types";
 
@@ -28,8 +29,9 @@ export const registry: BentoHandler[] = [
   // identity
   emailHandler,
   githubHandler,
+  instagramHandler,
   steamHandler,
-  twitterHandler,
+  xHandler,
   // image
   imageHandler,
   // text

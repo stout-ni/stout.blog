@@ -23,10 +23,13 @@
     "rowSpan": 1
   },
   {
-    "id": "contact-twitter",
-    "type": "identity",
-    "platform": "twitter",
-    "identity": "stout_ni",
+    "id": "contact-linkedin",
+    "icon": "linkedin",
+    "iconColor": "#0077B7",
+    "title": "Ni Sitao",
+    "description": "Software Engineer",
+    "type": "link",
+    "url": "https://linkedin.com/in/ni-sitao",
     "colSpan": 1,
     "rowSpan": 1
   },
@@ -39,12 +42,11 @@
     "rowSpan": 2
   },
   {
-    "id": "contact-linkedin",
-    "icon": "linkedin",
-    "iconColor": "#0077B7",
+    "id": "contact-x",
     "type": "identity",
-    "platform": "linkedin",
-    "identity": "ni-sitao",
+    "platform": "x",
+    "identity": "stout_ni",
+    "tweetId": "2131615767481172280",
     "colSpan": 2,
     "rowSpan": 1
   }

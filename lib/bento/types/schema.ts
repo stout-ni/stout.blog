@@ -35,8 +35,9 @@ const LinkItemSchema = BaseBentoItem.extend({
 
 const IdentityItemSchema = BaseBentoItem.extend({
   type: z.literal("identity"),
-  platform: z.enum(["email", "github", "instagram", "twitter", "linkedin", "steam"]),
+  platform: z.enum(["email", "github", "instagram", "x", "steam"]),
   identity: z.string(),
+  tweetId: z.string().optional(),
 });
 
 const BlogItemSchema = BaseBentoItem.extend({
