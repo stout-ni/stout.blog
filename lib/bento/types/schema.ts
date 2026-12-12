@@ -6,7 +6,9 @@ const BaseBentoItem = z.object({
   iconColor: z.string().optional(),
   textColor: z.string().optional(),
   title: z.string().optional(),
+  titleKey: z.string().optional(),
   description: z.string().optional(),
+  descriptionKey: z.string().optional(),
   colSpan: z.number().min(1).max(4).default(1).optional(),
   rowSpan: z.number().min(1).max(4).default(1).optional(),
 });

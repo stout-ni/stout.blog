@@ -1,17 +1,13 @@
-"use client";
-
-import React from "react";
-
 import Image from "next/image";
 
 import PaperPlane from "@/core/components/icons/paper-plane.svg";
 import Targeting from "@/core/components/icons/targeting.svg";
-import { GlobalContext } from "@/core/components/providers/global-context.provider";
 import { Iphone } from "@/core/components/ui/iphone";
+import { getLocale } from "@/lib/locale";
 import { cn } from "@/lib/utils";
 
-const InstantPage = () => {
-  const { locale } = React.useContext(GlobalContext);
+const InstantPage = async ({ lang }: { lang: string }) => {
+  const locale = await getLocale(lang);
 
   return (
     <div className="group relative size-full">
