@@ -14,28 +14,16 @@ import { trackHandler } from "./handlers/handler-track";
 import { visitedCountriesHandler } from "./handlers/handler-visited-countries";
 import { xHandler } from "./handlers/handler-x";
 
-import type { BentoHandler } from "./types";
+import type { BentoHandler, BentoRawItem, BentoType } from "./types";
 
-export const registry: BentoHandler[] = [
-  // custom
-  visitedCountriesHandler,
-  customHandler,
-  // link
-  bangumiHandler,
-  coordinatesHandler,
-  letterboxdHandler,
-  trackHandler,
-  linkHandler,
-  // identity
-  emailHandler,
-  githubHandler,
-  instagramHandler,
-  steamHandler,
-  xHandler,
-  // image
-  imageHandler,
-  // text
-  textHandler,
-  // blog
-  blogHandler,
-];
+const HANDLERS_BY_TYPE: Record<BentoType, readonly BentoHandler[]> = {
+  custom: [visitedCountriesHandler, customHandler],
+  link: [bangumiHandler, coordinatesHandler, letterboxdHandler, trackHandler, linkHandler],
+  identity: [emailHandler, githubHandler, instagramHandler, steamHandler, xHandler],
+  image: [imageHandler],
+  text: [textHandler],
+  blog: [blogHandler],
+};
+
+export const resolveBentoHandler = (item: BentoRawItem): BentoHandler | undefined =>
+  HANDLERS_BY_TYPE[item.type].find((handler) => handler.match(item));

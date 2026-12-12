@@ -2,23 +2,27 @@
 
 import React from "react";
 
+import type { LocaleDictionary } from "@/lib/locale";
+
 export interface GlobalContextValue {
   lang: string;
-  locale: { [key: string]: string };
+  locale: LocaleDictionary;
 }
 export interface GlobalContextProviderProps {
   lang: string;
-  locale: { [key: string]: string };
+  locale: LocaleDictionary;
 }
 
 export const GlobalContext = React.createContext<GlobalContextValue>({
   lang: "en",
-  locale: {},
+  locale: {} as LocaleDictionary,
 });
 export const GlobalContextProvider = ({
   children,
   lang,
   locale,
 }: React.PropsWithChildren<GlobalContextProviderProps>) => {
-  return <GlobalContext.Provider value={{ lang, locale }}>{children}</GlobalContext.Provider>;
+  const value = React.useMemo(() => ({ lang, locale }), [lang, locale]);
+
+  return <GlobalContext.Provider value={value}>{children}</GlobalContext.Provider>;
 };

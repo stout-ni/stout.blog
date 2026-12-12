@@ -1,4 +1,4 @@
-import { X, ChevronDown, Check, User2, Edit } from "lucide-react";
+import { Check, ChevronDown, Edit, User2, X } from "lucide-react";
 
 import DesignAwardIcon from "@/core/components/icons/design-award.svg";
 import IfAwardIcon from "@/core/components/icons/if-award.svg";
@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 const Keystone = () => (
   <div className="group relative size-full bg-[#d7f2f0] text-[#121415]">
-    <div className="relative z-0 size-full">
+    <div aria-hidden="true" className="relative z-0 size-full">
       <div
         className={cn(
           "absolute inset-s-0 inset-bs-0 aspect-square w-full origin-top-right -translate-x-1/4 -translate-y-1/2 rounded-full bg-[#e8fbf9]",
@@ -22,16 +22,15 @@ const Keystone = () => (
       />
     </div>
 
-    <div className="absolute inset-0 m-auto flex h-fit w-5/6 flex-col gap-y-2 pbe-8 transition-transform duration-500 group-hover:scale-110">
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 m-auto flex h-fit w-5/6 flex-col gap-y-2 pbe-8 transition-transform duration-500 group-hover:scale-110"
+    >
       <div className="flex flex-wrap items-center gap-2">
-        <span
-          role="avatar"
-          className="inline-flex size-5 items-center justify-center rounded-full bg-[#E9EBFF] text-[#8078F6]"
-        >
+        <span className="inline-flex size-5 items-center justify-center rounded-full bg-[#E9EBFF] text-[#8078F6]">
           <User2 className="size-3" />
         </span>
         <span
-          role="chip"
           className={cn(
             "rounded-full border border-[#D3D4D5] bg-white px-3 py-0.5 text-xs font-medium text-[#6D6E70]",
             "transition-colors duration-500 group-hover:border-[#009995] group-hover:bg-[#E8FBF9] group-hover:text-[#017976]",
@@ -39,7 +38,7 @@ const Keystone = () => (
         >
           Recommended
         </span>
-        <div role="checkbox" className="inline-flex items-center gap-x-2">
+        <div className="inline-flex items-center gap-x-2">
           <span
             className={cn(
               "relative size-5 rounded-sm border-2 border-[#D3D4D5] bg-white text-white",
@@ -55,10 +54,8 @@ const Keystone = () => (
           </span>
           <span className="text-sm">TikTok</span>
         </div>
-        <span role="tag" className="rounded-sm bg-[#E9EBFF] px-1.5 py-0.5 text-xs font-medium text-[#665CD6]">
-          New
-        </span>
-        <div role="radio" className="flex items-center gap-x-2">
+        <span className="rounded-sm bg-[#E9EBFF] px-1.5 py-0.5 text-xs font-medium text-[#665CD6]">New</span>
+        <div className="flex items-center gap-x-2">
           <div
             className={cn(
               "relative size-5 rounded-full border-2 border-[#D3D4D5] bg-white",
@@ -72,12 +69,9 @@ const Keystone = () => (
               )}
             />
           </div>
-          <span role="tag" className="text-sm">
-            TikTok
-          </span>
+          <span className="text-sm">TikTok</span>
         </div>
         <div
-          role="switch"
           className={cn(
             "relative h-5 w-9 rounded-full bg-[#D3D4D5]",
             "transition-colors duration-500 group-hover:bg-[#009995]",
@@ -93,12 +87,12 @@ const Keystone = () => (
       </div>
 
       <div className="flex items-center gap-x-2 rounded-sm bg-white p-1 ring ring-[#D3D4D5]">
-        <div role="input" className="flex flex-1 items-center gap-x-1">
-          <div role="tag" className="flex items-center gap-x-1 rounded-xs bg-[#ECECED] px-2 py-1 text-[#6D6E70]">
+        <div className="flex flex-1 items-center gap-x-1">
+          <div className="flex items-center gap-x-1 rounded-xs bg-[#ECECED] px-2 py-1 text-[#6D6E70]">
             <span className="text-sm font-medium">United States</span>
             <X className="size-3" />
           </div>
-          <div role="tag" className="flex items-center gap-x-1 rounded-xs bg-[#ECECED] px-2 py-1 text-[#6D6E70]">
+          <div className="flex items-center gap-x-1 rounded-xs bg-[#ECECED] px-2 py-1 text-[#6D6E70]">
             <span className="text-sm font-medium">Canada</span>
             <X className="size-3" />
           </div>
@@ -106,7 +100,7 @@ const Keystone = () => (
         <ChevronDown className="size-4" />
       </div>
 
-      <div role="alert" className="flex gap-x-4 rounded-sm border-s-2 border-[#8078F6] bg-[#F8F8F9] p-4">
+      <div className="flex gap-x-4 rounded-sm border-s-2 border-[#8078F6] bg-[#F8F8F9] p-4">
         <SuggestionIcon className="size-4 shrink-0" />
         <div className="flex flex-col gap-y-2">
           <span className="text-sm font-medium">Suggestion</span>
@@ -116,7 +110,7 @@ const Keystone = () => (
         <X className="size-4 shrink-0" />
       </div>
 
-      <div role="progressbar" className="h-2 w-full overflow-hidden rounded-full bg-[#ECECED]">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-[#ECECED]">
         <div
           className={cn(
             "h-full w-full -translate-x-11/12 rounded-full bg-[#009995]",
@@ -126,18 +120,24 @@ const Keystone = () => (
       </div>
 
       <div className="flex items-center gap-x-2">
-        <button className="rounded-sm bg-[#009995] px-4 py-2 text-sm text-white">Create ad</button>
-        <button className="rounded-sm bg-[#F8F8F9] px-4 py-2 text-sm ring ring-[#87898B]">Logs</button>
-        <button className="rounded-sm bg-[#404142] p-2 text-white">
+        <button type="button" tabIndex={-1} className="rounded-sm bg-[#009995] px-4 py-2 text-sm text-white">
+          Create ad
+        </button>
+        <button type="button" tabIndex={-1} className="rounded-sm bg-[#F8F8F9] px-4 py-2 text-sm ring ring-[#87898B]">
+          Logs
+        </button>
+        <button type="button" tabIndex={-1} className="rounded-sm bg-[#404142] p-2 text-white">
           <Edit className="size-5 p-0.5" />
         </button>
       </div>
     </div>
 
     <a
+      aria-label="iF Design Award — Keystone Design System"
       className="pointer-events-auto absolute inset-e-8 inset-bs-8 size-12 overflow-hidden"
       href="https://ifdesign.com/en/winner-ranking/project/keystone-design-system/702971"
       target="_blank"
+      rel="noopener noreferrer"
     >
       <IfAwardIcon className="size-full" />
       <DesignAwardIcon

@@ -1,17 +1,26 @@
+import { cache } from "react";
+
 import "server-only";
 import { notFound } from "next/navigation";
 
-const LOCALES = {
+import { hasLocale, type Locale } from "./i18n";
+
+import type en from "@/locales/en.json";
+
+export type LocaleDictionary = Record<keyof typeof en, string>;
+export type LocaleKey = keyof LocaleDictionary;
+
+const LOCALE_LOADERS: Record<Locale, () => Promise<LocaleDictionary>> = {
   en: () => import("@/locales/en.json").then((module) => module.default),
-  zh: () => import("@/locales/zh.json").then((module) => module.default),
+  zh: () => import("@/locales/zh.json").then((module) => module.default satisfies LocaleDictionary),
 };
 
-export type Locale = keyof typeof LOCALES;
+export { hasLocale, type Locale };
 
-export const hasLocale = (locale: string): locale is Locale => locale in LOCALES;
+export const getLocale = cache(async (locale: string): Promise<LocaleDictionary> => {
+  if (!hasLocale(locale)) {
+    notFound();
+  }
 
-export const getLocale = async (locale: string) => {
-  if (!hasLocale(locale)) notFound();
-
-  return LOCALES[locale]();
-};
+  return LOCALE_LOADERS[locale]();
+});

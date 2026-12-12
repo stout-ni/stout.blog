@@ -1,16 +1,31 @@
 import { z } from "zod";
 
+export const BENTO_ICON_NAMES = [
+  "github",
+  "gmail",
+  "instagram",
+  "letterboxd",
+  "linkedin",
+  "logo",
+  "steam",
+  "tiktok",
+] as const;
+export type BentoIconName = (typeof BENTO_ICON_NAMES)[number];
+
+export const CUSTOM_COMPONENT_NAMES = ["instant-page", "keystone", "resume", "visited-countries"] as const;
+export type CustomComponentName = (typeof CUSTOM_COMPONENT_NAMES)[number];
+
 const BaseBentoItem = z.object({
   id: z.string().optional(),
-  icon: z.string().optional(),
+  icon: z.enum(BENTO_ICON_NAMES).optional(),
   iconColor: z.string().optional(),
   textColor: z.string().optional(),
   title: z.string().optional(),
   titleKey: z.string().optional(),
   description: z.string().optional(),
   descriptionKey: z.string().optional(),
-  colSpan: z.number().min(1).max(4).default(1).optional(),
-  rowSpan: z.number().min(1).max(4).default(1).optional(),
+  colSpan: z.number().int().min(1).max(4).default(1),
+  rowSpan: z.number().int().min(1).max(4).default(1),
 });
 
 const TextItemSchema = BaseBentoItem.extend({
@@ -22,7 +37,7 @@ const ImageItemSchema = BaseBentoItem.extend({
   type: z.literal("image"),
   images: z.array(
     z.object({
-      url: z.url(),
+      url: z.string().min(1),
       width: z.number(),
       height: z.number(),
       alt: z.string().optional(),
@@ -45,13 +60,13 @@ const IdentityItemSchema = BaseBentoItem.extend({
 const BlogItemSchema = BaseBentoItem.extend({
   type: z.literal("blog"),
   title: z.string(),
-  coverImage: z.url().optional(),
-  url: z.url(),
+  coverImage: z.string().min(1).optional(),
+  url: z.string().min(1),
 });
 
 const CustomItemSchema = BaseBentoItem.extend({
   type: z.literal("custom"),
-  component: z.string(),
+  component: z.enum(CUSTOM_COMPONENT_NAMES),
 });
 
 export const BentoItemSchema = z.discriminatedUnion("type", [

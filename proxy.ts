@@ -2,14 +2,24 @@ import { match } from "@formatjs/intl-localematcher";
 import Negotiator from "negotiator";
 import { NextResponse, type NextRequest, type ProxyConfig } from "next/server";
 
-const LOCALES = ["en", "zh"] as const;
-const DEFAULT_LOCALE = "en";
+import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n";
 
-const getLocale = (request: NextRequest) => {
-  const languages = new Negotiator({
-    headers: { "accept-language": Object.assign(request.headers) },
-  }).languages();
-  return match(languages, LOCALES, DEFAULT_LOCALE);
+export const negotiateLocale = (acceptLanguageHeader: string | null): Locale => {
+  if (!acceptLanguageHeader) return DEFAULT_LOCALE;
+
+  try {
+    const languages = new Negotiator({
+      headers: { "accept-language": acceptLanguageHeader },
+    })
+      .languages()
+      .filter((language) => language !== "*");
+
+    if (languages.length === 0) return DEFAULT_LOCALE;
+
+    return match(languages, LOCALES, DEFAULT_LOCALE) as Locale;
+  } catch {
+    return DEFAULT_LOCALE;
+  }
 };
 
 export const proxy = (request: NextRequest) => {
@@ -18,19 +28,13 @@ export const proxy = (request: NextRequest) => {
 
   if (pathnameHasLocale) return;
 
-  // Redirect if there is no locale
-  const locale = getLocale(request);
-  request.nextUrl.pathname = `/${locale}${pathname}`;
-  // e.g. incoming request is /products
-  // The new URL is now /en-US/products
-  return NextResponse.redirect(request.nextUrl);
+  const locale = negotiateLocale(request.headers.get("accept-language"));
+  const redirectUrl = request.nextUrl.clone();
+  redirectUrl.pathname = pathname === "/" ? `/${locale}` : `/${locale}${pathname}`;
+
+  return NextResponse.redirect(redirectUrl);
 };
 
 export const config = {
-  matcher: [
-    // Skip all internal paths (_next)
-    "/((?!api|_next|.*\\..*).*)",
-    // Optional: only run on root (/) URL
-    // '/'
-  ],
+  matcher: ["/((?!api|_next|.*\\..*).*)"],
 } satisfies ProxyConfig;

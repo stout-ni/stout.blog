@@ -5,7 +5,7 @@ import React from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 
 export const ArticleSection = ({ children }: React.PropsWithChildren) => {
-  const ref = React.useRef(null);
+  const ref = React.useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -22,7 +22,7 @@ export const ArticleSection = ({ children }: React.PropsWithChildren) => {
   return (
     <section
       id="intro"
-      className="mt-[100vh] grid h-screen grid-cols-[1fr_minmax(auto,768px)_1fr] px-16 perspective-dramatic"
+      className="relative z-10 mt-[100vh] grid min-h-screen grid-cols-[1fr_minmax(auto,768px)_1fr] px-6 perspective-dramatic sm:px-16"
     >
       <motion.div ref={ref} className="col-start-2 text-xl *:mt-8 lg:text-2xl" style={{ filter, transform }}>
         {children}

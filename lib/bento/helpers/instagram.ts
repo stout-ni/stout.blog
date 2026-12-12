@@ -7,6 +7,7 @@ import { env } from "@/lib/env";
 const INSTAGRAM_GRAPH_API_VERSION = "v22.0";
 const INSTAGRAM_GRAPH_API_BASE = `https://graph.instagram.com/${INSTAGRAM_GRAPH_API_VERSION}`;
 const DEFAULT_POST_LIMIT = 6;
+const REQUEST_TIMEOUT_MS = 8_000;
 
 const InstagramProfileSchema = z.object({
   id: z.string(),
@@ -94,7 +95,10 @@ export const fetchInstagramProfile = async (limit = DEFAULT_POST_LIMIT): Promise
     mediaUrl.searchParams.set("limit", String(limit));
     mediaUrl.searchParams.set("access_token", accessToken);
 
-    const [profileRes, mediaRes] = await Promise.all([fetch(profileUrl), fetch(mediaUrl)]);
+    const [profileRes, mediaRes] = await Promise.all([
+      fetch(profileUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) }),
+      fetch(mediaUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) }),
+    ]);
 
     if (!profileRes.ok) {
       const errorBody = await profileRes.text();
@@ -154,7 +158,7 @@ export const refreshInstagramToken = async (accessToken = env.INSTAGRAM_ACCESS_T
     refreshUrl.searchParams.set("grant_type", "ig_refresh_token");
     refreshUrl.searchParams.set("access_token", accessToken);
 
-    const response = await fetch(refreshUrl);
+    const response = await fetch(refreshUrl, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
     if (!response.ok) {
       const errorBody = await response.text();
       console.error(`Instagram token refresh failed (${response.status}):`, errorBody);

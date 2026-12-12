@@ -1,7 +1,5 @@
 import { cn } from "@/lib/utils";
 
-const FALLBACK_COVER = "";
-
 export const VinylRecord = ({ className, cover }: { className?: string; cover?: string }) => (
   <div className={cn("group relative aspect-square perspective-distant", className)}>
     <div
@@ -38,8 +36,10 @@ export const VinylRecord = ({ className, cover }: { className?: string; cover?: 
     >
       <div className="absolute inset-0 z-20 mix-blend-multiply shadow-[inset_0_0_40px_rgba(0,0,0,0.6)]" />
       <div className="absolute inset-0 z-20 bg-linear-to-tr from-black/20 via-transparent to-white/5" />
-      {/* oxlint-disable-next-line next/no-img-element */}
-      <img src={cover || FALLBACK_COVER} alt="Album Cover" className="size-full object-cover" crossOrigin="anonymous" />
+      {cover && (
+        // oxlint-disable-next-line next/no-img-element
+        <img src={cover} alt="Album Cover" className="size-full object-cover" loading="lazy" crossOrigin="anonymous" />
+      )}
     </div>
   </div>
 );

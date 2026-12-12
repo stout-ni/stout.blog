@@ -3,12 +3,10 @@ import { parseBentoConfig } from "@/lib/bento/types/schema";
 
 import bentoConfig from "./bento.config.json";
 
-export const CareerSection = ({ lang }: { lang: string }) => {
-  const config = parseBentoConfig(bentoConfig);
+const CAREER_BENTO_CONFIG = parseBentoConfig(bentoConfig);
 
-  return (
-    <section className="grid grid-cols-[1fr_minmax(auto,1080px)_1fr] px-16 py-16">
-      <Bento className="col-start-2" config={config} lang={lang} />
-    </section>
-  );
-};
+export const CareerSection = ({ lang }: { lang: string }) => (
+  <section className="relative z-10 grid grid-cols-[1fr_minmax(auto,1080px)_1fr] px-6 py-16 sm:px-16">
+    <Bento className="col-start-2" config={CAREER_BENTO_CONFIG} lang={lang} />
+  </section>
+);

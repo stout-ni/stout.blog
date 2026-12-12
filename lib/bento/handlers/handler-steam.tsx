@@ -1,6 +1,5 @@
 import SteamIcon from "@/core/components/icons/steam.svg";
 import { GameGallery } from "@/core/components/ui/game-gallery";
-import { getLocale } from "@/lib/locale";
 
 import { defineHandler } from "../helpers/factory";
 import { fetchSteamProfile, getSteamProfileUrl } from "../helpers/steam";
@@ -9,9 +8,7 @@ import type { BentoHandler, BentoTypeOf } from "../types";
 
 export const steamHandler: BentoHandler = defineHandler<"identity">(
   (item): item is BentoTypeOf<"identity"> => item.type === "identity" && item.platform === "steam",
-  async ({ identity }, { lang }) => {
-    const locale = await getLocale(lang);
-
+  async ({ identity }, { locale }) => {
     const profile = await fetchSteamProfile(identity);
 
     return {
@@ -19,7 +16,7 @@ export const steamHandler: BentoHandler = defineHandler<"identity">(
       icon: SteamIcon,
       href: profile?.profileUrl ?? getSteamProfileUrl(identity),
       background: (
-        <div className={"flex size-full flex-col p-6"}>
+        <div className="flex size-full flex-col p-6">
           <div className="flex min-h-0 flex-1 flex-col gap-3 pt-12">
             <GameGallery games={profile?.games} />
 
@@ -32,7 +29,7 @@ export const steamHandler: BentoHandler = defineHandler<"identity">(
               ) : (
                 <span />
               )}
-              {profile?.gameCount && (
+              {profile?.gameCount !== undefined && (
                 <p className="shrink-0 space-x-1 align-baseline">
                   <span className="font-mono text-sm font-semibold">{profile.gameCount}</span>
                   <span className="text-xs text-foreground/60">{locale["games"]}</span>
