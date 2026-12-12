@@ -10,7 +10,10 @@
     "test": "vitest run",
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "oxlint",
-    "fmt": "oxfmt"
+    "lint:css": "stylelint \"**/*.{css,less,scss,sass}\"",
+    "fmt": "oxfmt",
+    "fmt:check": "oxfmt --check",
+    "spellcheck": "cspell -c cspell.json --no-progress --no-must-find-files \"**/*\""
   },
   "dependencies": {
     "@formatjs/intl-localematcher": "^0.8.13",
