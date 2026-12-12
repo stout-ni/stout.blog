@@ -7,6 +7,7 @@ import { githubHandler } from "./handlers/handler-github";
 import { imageHandler } from "./handlers/handler-image";
 import { letterboxdHandler } from "./handlers/handler-letterboxd";
 import { linkHandler } from "./handlers/handler-link";
+import { steamHandler } from "./handlers/handler-steam";
 import { textHandler } from "./handlers/handler-text";
 import { trackHandler } from "./handlers/handler-track";
 import { twitterHandler } from "./handlers/handler-twitter";
@@ -27,6 +28,7 @@ export const registry: BentoHandler[] = [
   // identity
   emailHandler,
   githubHandler,
+  steamHandler,
   twitterHandler,
   // image
   imageHandler,
