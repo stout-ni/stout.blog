@@ -1,7 +1,23 @@
 {
+  "navigation-introduction": "Introduction",
+  "navigation-contact": "Contact",
+  "navigation-blog": "Blog",
   "metadata-title": "The digital home of Stout's life",
   "metadata-description": "Code in the Day, Riffs at Night, Stories on the Road.",
+  "instant-page-bento-title": "TikTok Instant Page",
   "instant-page-bento-description": "Fast-loading ad conversion solution on TikTok and zero-code editor",
+  "keystone-bento-title": "Keystone Design System",
+  "keystone-bento-description": "The unified design language across TikTok's global business products",
   "visited-countries-title": "{x}% of the world explored",
-  "visited-countries-description": "{x} countries visited"
+  "visited-countries-description": "{x} countries visited",
+  "hero-section-title": "The digital home of {x}'s",
+  "life": "life",
+  "journey": "journey",
+  "contact-section-title": "Get in Touch",
+  "contact-section-content": "Whether you want to discuss distributed systems, swap film recommendations, or grab a sour beer if we're in the same city—my inbox and DMs are always open.",
+  "hobby-section-title": "Beyond the Screen",
+  "hobby-section-content": "Stepping away from code to explore the world on a gap year—collecting stories through cinema, books, heavy riffs, and unfamiliar streets.",
+  "contributions": "contributions",
+  "games": "games",
+  "email-bento-title": "Mail me"
 }

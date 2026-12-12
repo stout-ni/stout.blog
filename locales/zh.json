@@ -1,7 +1,22 @@
 {
-  "metadata-title": "The digital home of Stout's life",
-  "metadata-description": "Code in the Day, Riffs at Night, Stories on the Road.",
-  "instant-page-bento-description": "Fast-loading ad conversion solution on TikTok and zero-code editor",
-  "visited-countries-title": "{x}% of the world explored",
-  "visited-countries-description": "{x} countries visited"
+  "navigation-introduction": "介绍",
+  "navigation-contact": "联系",
+  "navigation-blog": "博客",
+  "metadata-title": "Stout 的数字生活",
+  "metadata-description": "白天写代码，夜晚弹吉他，在路上写故事。",
+  "instant-page-bento-description": "TikTok 极速加载广告转化方案与零代码编辑器",
+  "keystone-bento-title": "Keystone 设计系统",
+  "keystone-bento-description": "TikTok 全球商业化产品线统一设计语言",
+  "visited-countries-title": "已探索世界 {x}% 的版图",
+  "visited-countries-description": "足迹遍布 {x} 个国家",
+  "hero-section-title": "{x}的数字",
+  "life": "生活",
+  "journey": "旅程",
+  "contact-section-title": "保持联系",
+  "contact-section-content": "无论是探讨分布式系统、交流电影片单，还是恰好同城想约一杯酸啤——我的邮箱和私信随时向你敞开。",
+  "hobby-section-title": "屏幕之外",
+  "hobby-section-content": "暂别代码，开启一场探索世界的间隔年——在电影、书籍、重型金属乐和陌生的街头巷尾中收集故事。",
+  "contributions": "贡献",
+  "games": "游戏",
+  "email-bento-title": "给我发邮件"
 }

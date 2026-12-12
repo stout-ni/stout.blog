@@ -14,10 +14,9 @@
     "icon": "tiktok",
     "iconColor": "#009995",
     "textColor": "#121415",
-    "title": "Keystone Design System",
-    "description": "The unified design language across TikTok's global business products.",
+    "titleKey": "keystone-bento-title",
+    "descriptionKey": "keystone-bento-description",
     "component": "keystone",
-    "href": "https://ifdesign.com/en/winner-ranking/project/keystone-design-system/702971",
     "colSpan": 2,
     "rowSpan": 3
   },
