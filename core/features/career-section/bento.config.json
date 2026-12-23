@@ -23,9 +23,7 @@
   {
     "id": "resume",
     "type": "custom",
-    "titleKey": "resume-bento-title",
-    "descriptionKey": "resume-bento-description",
-    "component": "resume",
+    "component": "business-card",
     "colSpan": 2,
     "rowSpan": 1
   }

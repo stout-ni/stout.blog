@@ -12,7 +12,7 @@ export const BENTO_ICON_NAMES = [
 ] as const;
 export type BentoIconName = (typeof BENTO_ICON_NAMES)[number];
 
-export const CUSTOM_COMPONENT_NAMES = ["instant-page", "keystone", "resume", "visited-countries"] as const;
+export const CUSTOM_COMPONENT_NAMES = ["instant-page", "keystone", "business-card", "visited-countries"] as const;
 export type CustomComponentName = (typeof CUSTOM_COMPONENT_NAMES)[number];
 
 const BaseBentoItem = z.object({
