@@ -23,7 +23,7 @@
   {
     "id": "resume",
     "type": "custom",
-    "component": "resume",
+    "component": "business-card",
     "colSpan": 2,
     "rowSpan": 1
   }

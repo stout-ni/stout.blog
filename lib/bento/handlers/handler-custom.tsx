@@ -1,6 +1,6 @@
+import BusinessCard from "@/core/components/custom/business-card";
 import InstantPage from "@/core/components/custom/instant-page";
 import Keystone from "@/core/components/custom/keystone";
-import Resume from "@/core/components/custom/resume";
 
 import { defineHandler } from "../helpers/factory";
 
@@ -12,7 +12,7 @@ type StandardCustomComponent = Exclude<CustomComponentName, "visited-countries">
 const CUSTOM_COMPONENTS: Record<StandardCustomComponent, React.ComponentType<BentoHandlerContext>> = {
   "instant-page": InstantPage,
   keystone: Keystone,
-  resume: Resume,
+  "business-card": BusinessCard,
 };
 
 export const customHandler: BentoHandler = defineHandler<"custom">(

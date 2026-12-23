@@ -8,3 +8,6 @@ formatjs
 localematcher
 bangumi
 niconico
+demi
+rollouts
+rspack
