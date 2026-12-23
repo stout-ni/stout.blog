@@ -22,7 +22,7 @@ const BusinessCard = ({ locale }: BentoHandlerContext) => (
       </div>
       <div className="absolute inset-0 size-full rotate-y-180 backface-hidden">
         <div className="flex size-full flex-col items-center justify-center gap-0.5 p-6">
-          <p className="text-2xl font-bold tracking-wider">NI SITAO</p>
+          <p className="text-2xl font-bold tracking-wider">{locale["resume-bento-title"]}</p>
           <p className="text-sm">{locale["resume-bento-description"]}</p>
         </div>
       </div>
