@@ -5,10 +5,9 @@ import React from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 
-import { AsciiDitherEffect } from "./effect";
-import { Whale } from "./whale";
-
-import type { MotionValue } from "motion/react";
+import { DitheringEffect } from "./effect";
+import { Environment } from "./environment";
+import { Model } from "./model";
 
 const AdaptiveCameraController = () => {
   const { camera, size } = useThree();
@@ -28,36 +27,20 @@ const AdaptiveCameraController = () => {
   return null;
 };
 
-export const Scene = ({
-  active = true,
-  scrollProgressMotion,
-  onReady,
-}: {
-  active?: boolean;
-  scrollProgressMotion?: MotionValue<number>;
-  onReady?: () => void;
-}) => {
+export const Scene = ({ active = true, onReady }: { active?: boolean; onReady?: () => void }) => {
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
       camera={{ position: [0, 0, 4.8], fov: 45, near: 0.1, far: 100 }}
       dpr={[1, 2]}
       gl={{ alpha: true, powerPreference: "high-performance" }}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
     >
-      <ambientLight intensity={0.25} />
-      <directionalLight position={[5, 8, 5]} intensity={2} />
-      <directionalLight position={[-5, -2, -3]} intensity={0.5} color="#94a3b8" />
-      <directionalLight position={[0, 4, -6]} intensity={1} color="#f59e0b" />
-      <pointLight position={[0, 0, 3]} intensity={1} color="#ffffff" />
-
       <AdaptiveCameraController />
-
+      <Environment />
       <React.Suspense fallback={null}>
-        <Whale scrollProgressMotion={scrollProgressMotion} isHoveredRef={isHoveredRef} onLoaded={onReady} />
+        <Model onLoaded={onReady} />
       </React.Suspense>
-      <AsciiDitherEffect pointerRef={pointerRef} isHoveredRef={isHoveredRef} cellSize={8} />
+      <DitheringEffect gridSize={2} pixelSizeRatio={1} />
     </Canvas>
   );
 };

@@ -11,3 +11,6 @@ niconico
 demi
 rollouts
 rspack
+Spognetta
+Spogna
+veliero

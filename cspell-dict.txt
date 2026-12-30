@@ -37,6 +37,9 @@ metalness
 slerp
 oklch
 frameloop
+grayscale
+colorspace
+fract
 nvmrc
 nextjs
 pipefail
