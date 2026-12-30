@@ -38,7 +38,6 @@ const interpolateRichText = (template: string, replacements: Record<string, Reac
 export const HeroSection = () => {
   const [isReady, setIsReady] = React.useState(false);
   const [isSceneActive, setIsSceneActive] = React.useState(true);
-  const [isInteractive, setIsInteractive] = React.useState(true);
   const [viewportHeight, setViewportHeight] = React.useState(1000);
 
   const { locale } = React.useContext(GlobalContext);
@@ -62,10 +61,8 @@ export const HeroSection = () => {
   useMotionValueEvent(scrollY, "change", (latestScrollY) => {
     const rawProgress = latestScrollY / heroScrollDistance;
     const nextActive = rawProgress < OFFSCREEN_DEACTIVATE_PROGRESS;
-    const nextInteractive = rawProgress < 0.55;
 
     setIsSceneActive((prev) => (prev === nextActive ? prev : nextActive));
-    setIsInteractive((prev) => (prev === nextInteractive ? prev : nextInteractive));
   });
 
   const handleReady = React.useCallback(() => {
@@ -85,11 +82,7 @@ export const HeroSection = () => {
   return (
     <section className="relative h-screen w-full select-none">
       <motion.div
-        className={cn(
-          "fixed inset-0 z-0 size-full",
-          !isInteractive && "pointer-events-none",
-          !isSceneActive && "invisible",
-        )}
+        className={cn("pointer-events-none fixed inset-0 z-0 size-full", !isSceneActive && "invisible")}
         initial={{ opacity: 0 }}
         animate={{ opacity: isReady ? 1 : 0 }}
         transition={{ duration: 1.2, ease: "easeInOut" }}

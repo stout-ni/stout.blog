@@ -37,26 +37,6 @@ export const Scene = ({
   scrollProgressMotion?: MotionValue<number>;
   onReady?: () => void;
 }) => {
-  const pointerRef = React.useRef<[number, number]>([0.5, 0.5]);
-  const isHoveredRef = React.useRef(false);
-
-  const handlePointerMove = React.useCallback((event: React.PointerEvent<HTMLDivElement>) => {
-    const width = event.currentTarget.clientWidth;
-    const height = event.currentTarget.clientHeight;
-    if (width <= 0 || height <= 0) return;
-
-    const x = event.nativeEvent.offsetX / width;
-    // Invert Y to match WebGL UV coordinates (origin at bottom-left)
-    const y = 1.0 - event.nativeEvent.offsetY / height;
-
-    pointerRef.current[0] = x;
-    pointerRef.current[1] = y;
-  }, []);
-
-  const handlePointerLeave = React.useCallback(() => {
-    isHoveredRef.current = false;
-  }, []);
-
   return (
     <Canvas
       frameloop={active ? "always" : "never"}

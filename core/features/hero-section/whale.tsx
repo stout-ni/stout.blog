@@ -14,11 +14,9 @@ const BASE_SCALE = 0.15;
 
 export const Whale = ({
   scrollProgressMotion,
-  isHoveredRef,
   onLoaded,
 }: {
   scrollProgressMotion?: MotionValue<number>;
-  isHoveredRef: React.RefObject<boolean>;
   onLoaded?: () => void;
 }) => {
   const groupRef = React.useRef<THREE.Group>(null);
@@ -79,16 +77,7 @@ export const Whale = ({
   }, [scene]);
 
   return (
-    <group
-      ref={groupRef}
-      onPointerEnter={(event) => {
-        event.stopPropagation();
-        isHoveredRef.current = true;
-      }}
-      onPointerLeave={() => {
-        isHoveredRef.current = false;
-      }}
-    >
+    <group ref={groupRef}>
       <Center>
         <primitive ref={primitiveRef} object={scene} scale={BASE_SCALE} />
       </Center>
