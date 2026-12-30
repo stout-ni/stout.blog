@@ -46,7 +46,7 @@ function BentoCard({
   return (
     <div
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-2xl transition-colors duration-300",
+        "group relative isolate flex flex-col justify-between overflow-hidden rounded-2xl transition-colors duration-300",
         // light styles
         "bg-background [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)]",
         // dark styles
@@ -56,8 +56,8 @@ function BentoCard({
       style={variables}
       {...props}
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 size-full">{background}</div>
-      <div className="pointer-events-none flex size-full flex-col justify-between p-6">
+      <div className="pointer-events-none absolute inset-0 z-0 size-full">{background}</div>
+      <div className="pointer-events-none relative z-10 flex size-full flex-col justify-between p-6">
         <div className="flex items-center gap-2">
           {Icon && (
             <span
@@ -77,7 +77,7 @@ function BentoCard({
       {href && (
         <Link
           aria-label={name ?? description ?? href}
-          className="absolute inset-0 transform-gpu transition-colors duration-300 group-hover:bg-black/3 group-hover:dark:bg-neutral-800/10"
+          className="absolute inset-0 z-20 transform-gpu transition-colors duration-300 group-hover:bg-black/3 group-hover:dark:bg-neutral-800/10"
           target={isExternal ? "_blank" : undefined}
           rel={isExternal ? "noopener noreferrer" : undefined}
           href={href}

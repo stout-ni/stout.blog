@@ -16,7 +16,6 @@ export const instagramHandler: BentoHandler = defineHandler<"identity">(
       name: identity,
       icon: InstagramIcon,
       iconColor: brandColors.instagram,
-      href: `https://www.instagram.com/${identity}`,
       background: <InstagramFeed identity={identity} data={profile} />,
     };
   },
