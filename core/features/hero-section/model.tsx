@@ -12,17 +12,22 @@ Title: Sailing Ship Model
 import React from "react";
 
 import { Center, useGLTF } from "@react-three/drei";
-import { useFrame, type ThreeElements } from "@react-three/fiber";
 import * as THREE from "three";
+
+import { useShipMotion } from "@/core/hooks/use-ship-motion";
+
+import type { ThreeElements } from "@react-three/fiber";
+import type { MotionValue } from "motion/react";
 
 const MODEL_PATH = "/ship.glb";
 const TARGET_SIZE = 3.2;
 
 export interface ModelProps extends Omit<ThreeElements["group"], "ref"> {
+  scrollProgressMotion?: MotionValue<number>;
   onLoaded?: () => void;
 }
 
-export const Model = ({ onLoaded, ...props }: ModelProps) => {
+export const Model = ({ scrollProgressMotion, onLoaded, ...props }: ModelProps) => {
   const groupRef = React.useRef<THREE.Group>(null);
   const { nodes, materials } = useGLTF(MODEL_PATH);
 
@@ -37,19 +42,14 @@ export const Model = ({ onLoaded, ...props }: ModelProps) => {
     return TARGET_SIZE / maxDimension;
   }, [nodes]);
 
+  useShipMotion({
+    targetRef: groupRef,
+    scrollProgressMotion,
+  });
+
   React.useEffect(() => {
     onLoaded?.();
   }, [onLoaded]);
-
-  // Subtle ocean swell bobbing
-  useFrame((state) => {
-    if (!groupRef.current) return;
-
-    const t = state.clock.getElapsedTime();
-    groupRef.current.position.y = -0.08 + Math.sin(t * 0.9) * 0.05;
-    groupRef.current.rotation.z = Math.sin(t * 0.7) * 0.03;
-    groupRef.current.rotation.x = Math.cos(t * 0.6) * 0.02;
-  });
 
   return (
     <group ref={groupRef} {...props} dispose={null}>

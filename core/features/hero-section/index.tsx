@@ -2,7 +2,7 @@
 
 import React from "react";
 
-import { motion, useMotionValueEvent, useScroll } from "motion/react";
+import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
 import dynamic from "next/dynamic";
 
 import { GlobalContext } from "@/core/components/providers/global-context.provider";
@@ -55,6 +55,7 @@ export const HeroSection = () => {
 
   const { scrollY } = useScroll();
   const heroScrollDistance = viewportHeight * HERO_SCROLL_SCREENS;
+  const scrollProgressMotion = useTransform(scrollY, [0, heroScrollDistance], [0, 1]);
 
   useMotionValueEvent(scrollY, "change", (latestScrollY) => {
     const rawProgress = latestScrollY / heroScrollDistance;
@@ -85,7 +86,7 @@ export const HeroSection = () => {
         animate={{ opacity: isReady ? 1 : 0 }}
         transition={{ duration: 1.2, ease: "easeInOut" }}
       >
-        <HeroScene active={isSceneActive} onReady={handleReady} />
+        <HeroScene active={isSceneActive} onReady={handleReady} scrollProgressMotion={scrollProgressMotion} />
       </motion.div>
 
       <motion.h1
