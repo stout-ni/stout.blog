@@ -3,26 +3,48 @@
 import React from "react";
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { type MotionValue, useMotionValue, useTransform } from "motion/react";
 import * as THREE from "three";
 
-import { AsciiDitherEffect } from "./effect";
-import { Whale } from "./whale";
+import { DitheringEffect } from "./effect";
+import { Environment } from "./environment";
+import { Model } from "./model";
 
-import type { MotionValue } from "motion/react";
-
-const AdaptiveCameraController = () => {
+const AdaptiveCameraController = ({ scrollProgressMotion }: { scrollProgressMotion?: MotionValue<number> }) => {
   const { camera, size } = useThree();
+  const fallbackMotion = useMotionValue(0);
+  const progress = scrollProgressMotion ?? fallbackMotion;
+
+  // Subtle cinematic camera perspective tracks:
+  // Pulls closer and dips slightly so the enlarged ship fills the screen while its pixels scatter
+  const camOffsetX = useTransform(progress, [0, 0.42, 1], [0, -0.14, 0.08]);
+  const camOffsetY = useTransform(progress, [0, 0.42, 1], [0, -0.16, -0.06]);
+  const camOffsetZ = useTransform(progress, [0, 0.42, 1], [0, -0.45, -0.6]);
+
+  const lookTargetX = useTransform(progress, [0, 0.42, 1], [0, 0.04, -0.04]);
+  const lookTargetY = useTransform(progress, [0, 0.42, 1], [0, 0.02, 0.04]);
+  const lookTargetZ = useTransform(progress, [0, 0.42, 1], [0, 0.55, 0.7]);
+
+  const smoothLookTarget = React.useRef(new THREE.Vector3(0, 0, 0));
 
   useFrame((_, delta) => {
     const aspect = size.width / Math.max(size.height, 1);
     // Base distance is 4.8 on standard desktop, stepping back adaptively on narrower/mobile screens
     const baseZ = Math.max(4.8, 4.4 / Math.max(aspect, 0.4));
-    if (Math.abs(camera.position.z - baseZ) < 0.0005) return;
 
-    camera.position.z = THREE.MathUtils.damp(camera.position.z, baseZ, 4, delta);
-    camera.position.x = 0;
-    camera.position.y = 0;
-    camera.lookAt(0, 0, 0);
+    const targetX = camOffsetX.get();
+    const targetY = camOffsetY.get();
+    const targetZ = baseZ + camOffsetZ.get();
+
+    camera.position.x = THREE.MathUtils.damp(camera.position.x, targetX, 3.8, delta);
+    camera.position.y = THREE.MathUtils.damp(camera.position.y, targetY, 3.8, delta);
+    camera.position.z = THREE.MathUtils.damp(camera.position.z, targetZ, 3.8, delta);
+
+    smoothLookTarget.current.x = THREE.MathUtils.damp(smoothLookTarget.current.x, lookTargetX.get(), 3.8, delta);
+    smoothLookTarget.current.y = THREE.MathUtils.damp(smoothLookTarget.current.y, lookTargetY.get(), 3.8, delta);
+    smoothLookTarget.current.z = THREE.MathUtils.damp(smoothLookTarget.current.z, lookTargetZ.get(), 3.8, delta);
+
+    camera.lookAt(smoothLookTarget.current);
   });
 
   return null;
@@ -37,47 +59,19 @@ export const Scene = ({
   scrollProgressMotion?: MotionValue<number>;
   onReady?: () => void;
 }) => {
-  const pointerRef = React.useRef<[number, number]>([0.5, 0.5]);
-  const isHoveredRef = React.useRef(false);
-
-  const handlePointerMove = React.useCallback((event: React.PointerEvent<HTMLDivElement>) => {
-    const width = event.currentTarget.clientWidth;
-    const height = event.currentTarget.clientHeight;
-    if (width <= 0 || height <= 0) return;
-
-    const x = event.nativeEvent.offsetX / width;
-    // Invert Y to match WebGL UV coordinates (origin at bottom-left)
-    const y = 1.0 - event.nativeEvent.offsetY / height;
-
-    pointerRef.current[0] = x;
-    pointerRef.current[1] = y;
-  }, []);
-
-  const handlePointerLeave = React.useCallback(() => {
-    isHoveredRef.current = false;
-  }, []);
-
   return (
     <Canvas
       frameloop={active ? "always" : "never"}
       camera={{ position: [0, 0, 4.8], fov: 45, near: 0.1, far: 100 }}
       dpr={[1, 2]}
       gl={{ alpha: true, powerPreference: "high-performance" }}
-      onPointerMove={handlePointerMove}
-      onPointerLeave={handlePointerLeave}
     >
-      <ambientLight intensity={0.25} />
-      <directionalLight position={[5, 8, 5]} intensity={2} />
-      <directionalLight position={[-5, -2, -3]} intensity={0.5} color="#94a3b8" />
-      <directionalLight position={[0, 4, -6]} intensity={1} color="#f59e0b" />
-      <pointLight position={[0, 0, 3]} intensity={1} color="#ffffff" />
-
-      <AdaptiveCameraController />
-
+      <AdaptiveCameraController scrollProgressMotion={scrollProgressMotion} />
+      <Environment />
       <React.Suspense fallback={null}>
-        <Whale scrollProgressMotion={scrollProgressMotion} isHoveredRef={isHoveredRef} onLoaded={onReady} />
+        <Model scrollProgressMotion={scrollProgressMotion} onLoaded={onReady} />
       </React.Suspense>
-      <AsciiDitherEffect pointerRef={pointerRef} isHoveredRef={isHoveredRef} cellSize={8} />
+      <DitheringEffect gridSize={2} pixelSizeRatio={1} scrollProgressMotion={scrollProgressMotion} />
     </Canvas>
   );
 };

@@ -6,7 +6,7 @@ import { env } from "@/lib/env";
 
 const INSTAGRAM_GRAPH_API_VERSION = "v22.0";
 const INSTAGRAM_GRAPH_API_BASE = `https://graph.instagram.com/${INSTAGRAM_GRAPH_API_VERSION}`;
-const DEFAULT_POST_LIMIT = 6;
+const DEFAULT_POST_LIMIT = 8;
 const REQUEST_TIMEOUT_MS = 8_000;
 
 const InstagramProfileSchema = z.object({

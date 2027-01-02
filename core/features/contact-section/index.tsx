@@ -1,3 +1,4 @@
+import { SectionHeader } from "@/core/components/ui/section-header";
 import { Bento } from "@/lib/bento";
 import { parseBentoConfig } from "@/lib/bento/types/schema";
 import { getLocale } from "@/lib/locale";
@@ -11,9 +12,12 @@ export const ContactSection = async ({ lang }: { lang: string }) => {
 
   return (
     <section id="contact" className="relative z-10 flex flex-col items-center px-6 py-16 sm:px-16">
-      <div className="mb-16 max-w-lg space-y-4">
-        <h2 className="text-2xl leading-tight font-medium">{locale["contact-section-title"]}</h2>
-        <p className="text-lg leading-relaxed font-medium text-foreground/70">{locale["contact-section-content"]}</p>
+      <div className="grid w-full grid-cols-[1fr_minmax(auto,1080px)_1fr]">
+        <SectionHeader
+          className="col-start-2"
+          title={locale["contact-section-title"]}
+          description={locale["contact-section-content"]}
+        />
       </div>
       <div className="grid w-full grid-cols-[1fr_minmax(auto,1080px)_1fr]">
         <Bento className="col-start-2" config={CONTACT_BENTO_CONFIG} lang={lang} />
