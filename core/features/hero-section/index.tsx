@@ -71,7 +71,7 @@ export const HeroSection = () => {
   const title = React.useMemo(
     () =>
       interpolateRichText(locale["hero-section-title"] ?? "", {
-        x: <span className="text-[#30AFFF]">Stout&nbsp;</span>,
+        x: <span className="text-secondary">Stout&nbsp;</span>,
       }),
     [locale],
   );

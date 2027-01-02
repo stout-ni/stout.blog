@@ -3,9 +3,19 @@ uniform vec2 uResolution;
 uniform float uGridSize;
 uniform float uPixelSizeRatio;
 uniform float uInvertColor;
+uniform float uDispersion;
 uniform vec3 uPalette[5];
 
 varying vec2 vUv;
+
+/**
+ * Deterministic 2D -> 1D hash in [0, 1) for per-pixel vertical scatter & dissolve.
+ */
+float hash12(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
 
 /**
  * 4x4 Bayer ordered dithering threshold in (0, 1).
@@ -48,11 +58,48 @@ vec3 getPaletteColor(int index) {
 }
 
 void main() {
+  if (uDispersion >= 0.999) {
+    gl_FragColor = vec4(0.0);
+    return;
+  }
+
   vec2 fragCoord = vUv * uResolution;
 
   // Apply pixelation based on grid size and pixel-size ratio
   float pixelSize = max(1.0, uGridSize * uPixelSizeRatio);
-  vec2 pixelatedUV = (floor(fragCoord / pixelSize) + 0.5) * pixelSize / uResolution;
+  vec2 cellCoord = floor(fragCoord / pixelSize);
+  vec2 sourceCell = cellCoord;
+
+  // Scatter pixels vertically (both upward and downward) as uDispersion progresses
+  if (uDispersion > 0.001) {
+    float randDir = hash12(cellCoord);
+    float randSpeed = 0.4 + hash12(cellCoord + vec2(37.2, 17.9)) * 1.4;
+    float randDissolve = hash12(cellCoord + vec2(91.7, 53.1));
+
+    // Progressive pixel drop-out until every pixel completely disappears
+    float dissolveRate = smoothstep(0.08, 0.98, uDispersion);
+    float survival = mix(bayer4x4Threshold(fragCoord), randDissolve, 0.72);
+    if (survival < dissolveRate) {
+      gl_FragColor = vec4(0.0);
+      return;
+    }
+
+    // Split pixels both upward (+1) and downward (-1) with organic interleaving
+    float verticalBias = (vUv.y - 0.5) * 0.75 + (randDir - 0.5);
+    float dir = verticalBias >= 0.0 ? 1.0 : -1.0;
+
+    float easeDisp = uDispersion * uDispersion;
+    float scatterUv = easeDisp * 0.58 * randSpeed;
+    float scatterCells = floor((scatterUv * uResolution.y) / pixelSize);
+    sourceCell = cellCoord - vec2(0.0, dir * scatterCells);
+  }
+
+  vec2 pixelatedUV = (sourceCell + 0.5) * pixelSize / uResolution;
+  if (pixelatedUV.y < 0.0 || pixelatedUV.y > 1.0) {
+    gl_FragColor = vec4(0.0);
+    return;
+  }
+
   vec4 sceneSample = texture2D(tDiffuse, pixelatedUV);
 
   // Preserve transparent background around the 3D model
@@ -72,7 +119,7 @@ void main() {
   float frac = fract(scaled);
 
   // Dither between adjacent stops using the 4x4 Bayer threshold
-  float threshold = bayer4x4Threshold(fragCoord);
+  float threshold = bayer4x4Threshold(sourceCell * pixelSize);
   vec3 finalColor = frac < threshold ? getPaletteColor(lowerIdx) : getPaletteColor(upperIdx);
 
   // Invert color if requested

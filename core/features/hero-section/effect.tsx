@@ -9,22 +9,30 @@ import * as THREE from "three";
 import fragmentShader from "./shaders/dither.frag.glsl";
 import vertexShader from "./shaders/dither.vert.glsl";
 
+import type { MotionValue } from "motion/react";
+
 const THEME_PALETTES = {
   light: ["#0a2a33", "#1b6f7e", "#4fb3bf", "#b8e2e6", "#eff8f9"],
   dark: ["#0b0e1a", "#1e2a5a", "#3b6be0", "#8fd3ff", "#e6f7ff"],
 } as const;
 
+const DISPERSION_START = 0.42;
+const DISPERSION_END = 0.96;
+
 export const DitheringEffect = ({
   gridSize = 2.5,
   pixelSizeRatio = 1,
   invertColor = false,
+  scrollProgressMotion,
 }: {
   gridSize?: number;
   pixelSizeRatio?: number;
   invertColor?: boolean;
+  scrollProgressMotion?: MotionValue<number>;
 }) => {
   const { resolvedTheme } = useTheme();
   const { gl, scene, camera, size } = useThree();
+  const smoothDispersionRef = React.useRef(0);
 
   const { quadScene, quadCamera, geometry, material, renderTarget } = React.useMemo(() => {
     const target = new THREE.WebGLRenderTarget(1, 1, {
@@ -45,6 +53,7 @@ export const DitheringEffect = ({
         uGridSize: { value: 2.5 },
         uPixelSizeRatio: { value: 1 },
         uInvertColor: { value: 0 },
+        uDispersion: { value: 0 },
         uPalette: { value: initialPalette },
       },
       transparent: true,
@@ -61,7 +70,16 @@ export const DitheringEffect = ({
     return { quadScene: qScene, quadCamera: qCam, geometry: quadGeometry, material: mat, renderTarget: target };
   }, []);
 
-  useFrame(() => {
+  useFrame((_, delta) => {
+    const rawProgress = scrollProgressMotion?.get() ?? 0;
+    const targetDispersion = THREE.MathUtils.clamp(
+      (rawProgress - DISPERSION_START) / (DISPERSION_END - DISPERSION_START),
+      0,
+      1,
+    );
+    smoothDispersionRef.current = THREE.MathUtils.damp(smoothDispersionRef.current, targetDispersion, 5.0, delta);
+    material.uniforms.uDispersion.value = smoothDispersionRef.current;
+
     // Pass 1: Render 3D scene into offscreen render target
     gl.setRenderTarget(renderTarget);
     gl.render(scene, camera);

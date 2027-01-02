@@ -12,30 +12,27 @@ interface UseShipMotionOptions {
 }
 
 /**
- * Choreographs the hero sailing ship across 3 scroll-linked phases:
- * (Model bow points along +X at rotation.y = 0, so negative rotation.y turns the bow toward +Z / viewer)
- * - 0.00 -> 0.36: Turns bow into a dramatic 3/4 approach and surges close to nearly fill the viewport
- * - 0.36 -> 0.62: Sweeps smoothly onto a departing tack while beginning to lift upward
- * - 0.62 -> 1.00: Sails into the distance while rising cleanly out past the top edge of the viewport
+ * Choreographs the hero sailing ship across scroll progress:
+ * - 0.00 -> 0.42: Turns bow into a dramatic 3/4 approach and surges close to nearly fill the viewport
+ * - 0.42 -> 1.00: Stays enlarged and continues gliding forward in the frame while its dithered pixels
+ *   scatter vertically and dissolve completely in the post-processing shader
  */
 export const useShipMotion = ({ targetRef, scrollProgressMotion }: UseShipMotionOptions) => {
   const fallbackMotion = useMotionValue(0);
   const progress = scrollProgressMotion ?? fallbackMotion;
 
-  // Position tracks: centered full-frame close-up, then sailing away & rising past the top edge
-  const posX = useTransform(progress, [0, 0.36, 0.62, 0.82, 1], [0.0, 0.06, -0.25, -0.55, -0.75]);
-  const posY = useTransform(progress, [0, 0.36, 0.62, 0.82, 1], [-0.08, -0.1, 0.75, 3.6, 7.4]);
-  const posZ = useTransform(progress, [0, 0.36, 0.62, 0.82, 1], [0.0, 1.55, 0.35, -2.4, -5.2]);
+  // Position tracks: surges forward to fill the frame and stays centered while dispersing
+  const posX = useTransform(progress, [0, 0.42, 1], [0.0, 0.06, -0.08]);
+  const posY = useTransform(progress, [0, 0.42, 1], [-0.08, -0.1, -0.04]);
+  const posZ = useTransform(progress, [0, 0.42, 1], [0.0, 1.55, 2.1]);
 
-  // Scale: expands to nearly fill the viewport at closest approach, then shrinks into the distance
-  const scaleTrack = useTransform(progress, [0, 0.36, 0.62, 0.82, 1], [1.0, 1.38, 1.02, 0.56, 0.24]);
+  // Scale: expands to nearly fill the screen, then continues gently enlarging as pixels scatter
+  const scaleTrack = useTransform(progress, [0, 0.42, 1], [1.0, 1.38, 1.62]);
 
-  // Continuous starboard (-Y) turn:
-  // -33° at closest point preserves full ship length & towering sails while angling the bow toward viewer,
-  // then completes the arc to sail away (-235°)
-  const rotY = useTransform(progress, [0, 0.36, 0.62, 0.82, 1], [0.0, -0.58, -2.15, -3.55, -4.1]);
-  const rotX = useTransform(progress, [0, 0.36, 0.62, 0.82, 1], [0.0, -0.05, 0.04, 0.08, 0.06]);
-  const rotZ = useTransform(progress, [0, 0.36, 0.62, 0.82, 1], [0.0, 0.06, 0.09, 0.04, 0.0]);
+  // Heading: turns bow toward viewer (-33°) and slowly sweeps through a heroic close-up arc
+  const rotY = useTransform(progress, [0, 0.42, 1], [0.0, -0.58, -1.05]);
+  const rotX = useTransform(progress, [0, 0.42, 1], [0.0, -0.05, -0.02]);
+  const rotZ = useTransform(progress, [0, 0.42, 1], [0.0, 0.06, 0.03]);
 
   // Damping buffers for fluid maritime inertia
   const smoothPos = React.useRef(new THREE.Vector3(0, -0.08, 0));
@@ -55,13 +52,10 @@ export const useShipMotion = ({ targetRef, scrollProgressMotion }: UseShipMotion
     prevScroll.current = currentProgress;
     scrollVelocity.current = THREE.MathUtils.damp(scrollVelocity.current, Math.min(rawVel, 2.5), 3.5, delta);
 
-    // Taper swell amplitude as the ship recedes into the distance
-    const swellScale = THREE.MathUtils.clamp(1.0 - currentProgress * 0.65, 0.25, 1.0);
-    const waveBoost = 1.0 + scrollVelocity.current * 0.45;
-
-    const heave = Math.sin(elapsed * 0.9) * 0.05 * swellScale * waveBoost;
-    const rollSwell = Math.sin(elapsed * 0.7) * 0.03 * swellScale * waveBoost;
-    const pitchSwell = Math.cos(elapsed * 0.6) * 0.02 * swellScale * waveBoost;
+    const waveBoost = 1.0 + scrollVelocity.current * 0.4;
+    const heave = Math.sin(elapsed * 0.9) * 0.05 * waveBoost;
+    const rollSwell = Math.sin(elapsed * 0.7) * 0.03 * waveBoost;
+    const pitchSwell = Math.cos(elapsed * 0.6) * 0.02 * waveBoost;
 
     const targetX = posX.get();
     const targetY = posY.get() + heave;

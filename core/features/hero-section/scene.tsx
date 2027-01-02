@@ -16,15 +16,14 @@ const AdaptiveCameraController = ({ scrollProgressMotion }: { scrollProgressMoti
   const progress = scrollProgressMotion ?? fallbackMotion;
 
   // Subtle cinematic camera perspective tracks:
-  // - Pulls closer and dips slightly at closest approach so the ship fills the screen heroically
-  // - Gently tilts upward as the ship sails away and exits past the top of the viewport
-  const camOffsetX = useTransform(progress, [0, 0.36, 0.65, 1], [0, -0.14, 0.1, 0.2]);
-  const camOffsetY = useTransform(progress, [0, 0.36, 0.65, 1], [0, -0.16, -0.05, 0.12]);
-  const camOffsetZ = useTransform(progress, [0, 0.36, 0.65, 1], [0, -0.45, 0.1, 0.5]);
+  // Pulls closer and dips slightly so the enlarged ship fills the screen while its pixels scatter
+  const camOffsetX = useTransform(progress, [0, 0.42, 1], [0, -0.14, 0.08]);
+  const camOffsetY = useTransform(progress, [0, 0.42, 1], [0, -0.16, -0.06]);
+  const camOffsetZ = useTransform(progress, [0, 0.42, 1], [0, -0.45, -0.6]);
 
-  const lookTargetX = useTransform(progress, [0, 0.36, 0.65, 1], [0, 0.04, -0.12, -0.25]);
-  const lookTargetY = useTransform(progress, [0, 0.36, 0.65, 1], [0, 0.02, 0.35, 1.25]);
-  const lookTargetZ = useTransform(progress, [0, 0.36, 0.65, 1], [0, 0.55, -0.35, -1.5]);
+  const lookTargetX = useTransform(progress, [0, 0.42, 1], [0, 0.04, -0.04]);
+  const lookTargetY = useTransform(progress, [0, 0.42, 1], [0, 0.02, 0.04]);
+  const lookTargetZ = useTransform(progress, [0, 0.42, 1], [0, 0.55, 0.7]);
 
   const smoothLookTarget = React.useRef(new THREE.Vector3(0, 0, 0));
 
@@ -72,7 +71,7 @@ export const Scene = ({
       <React.Suspense fallback={null}>
         <Model scrollProgressMotion={scrollProgressMotion} onLoaded={onReady} />
       </React.Suspense>
-      <DitheringEffect gridSize={2} pixelSizeRatio={1} />
+      <DitheringEffect gridSize={2} pixelSizeRatio={1} scrollProgressMotion={scrollProgressMotion} />
     </Canvas>
   );
 };
