@@ -1,7 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "next-themes";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, IBM_Plex_Mono } from "next/font/google";
 
 import { GlobalContextProvider } from "@/core/components/providers/global-context.provider";
 import { SmoothScrollProvider } from "@/core/components/providers/smooth-scroll.provider";
@@ -14,14 +14,15 @@ import "./globals.css";
 
 import type { Metadata } from "next";
 
-const geistSans = Geist({
+const fontSans = Space_Grotesk({
   variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
+const fontMono = IBM_Plex_Mono({
   variable: "--font-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const generateStaticParams = async () => LOCALES.map((lang) => ({ lang }));
@@ -41,7 +42,7 @@ export default async ({ children, params }: Readonly<LayoutProps<"/[lang]">>) =>
   const locale = await getLocale(lang);
 
   return (
-    <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning>
+    <html lang={lang} className={`${fontSans.variable} ${fontMono.variable} antialiased`} suppressHydrationWarning>
       <body className="min-h-screen">
         <GlobalContextProvider lang={lang} locale={locale}>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
